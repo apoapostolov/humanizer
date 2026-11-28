@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.9] - 2026-11-28
+
+### Changed
+
+- `writing-prose` follows vale `v3.29.0` (engine capabilities only: LaTeX
+  linting, built-in Typst, `IgnoredPaths`, digest-pinned packages and `.yaml`
+  rule files). No Microsoft style-pack rule or house-config change, so
+  `vale sync` is a no-op; WSL binary updated to 3.29.0 with 3.28.1 kept as a
+  backup, `vale test` 5 passed / 0 failed, winget at 3.29.0. Writing-prose skill
+  1.2.9 -> 1.2.10.
+- Package version 2.14.8 -> 2.14.9.
+
 ## [2.14.8] - 2026-11-20
 
 ### Changed
