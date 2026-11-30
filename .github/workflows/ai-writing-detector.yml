@@ -11,6 +11,9 @@ on:
       - ".github/workflows/ai-writing-detector.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   smoke:
     name: smoke
