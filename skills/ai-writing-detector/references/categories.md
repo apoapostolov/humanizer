@@ -64,11 +64,13 @@ prose statement of the engine `type` total against `TYPE_LABELS`.
 | `unnecessary-hyphenation` | Unnecessary hyphenation | Unnecessary hyphenation *(curated open, closed, and position-dependent subclasses only)* |
 | `performed-insight` | Performed-insight phrase | Performed-insight phrases — *partial; literal-sense exclusions documented in SKILL.md* |
 | `negation-chain` | Negation chain | Negation chains — *partial; three-item deterministic threshold documented in SKILL.md* |
-| `negative-parallelism` | Negative parallelism | Negation chains *(one type in the catalog)* — *partial: joined reveal frames (`isn't just/merely/simply X, it's Y`) flag alone; plain joined contrasts and the split-sentence reveal flag only when another frame starts within two sentences in the same paragraph, so one real correction per piece passes. `not only X but Y` and `not X but Y` correlatives stay judgment rules, as do the countdown and clipped negative tail* |
+| `negative-parallelism` | Negative parallelism | Negation chains *(one type in the catalog)* — *partial: joined reveal frames (`isn't just/merely/simply X, it's Y`) flag alone; plain joined contrasts and the split-sentence reveal flag only when another frame starts within three sentences in the same paragraph, so one real correction per piece passes. The minimizer contrasts "rather than merely / simply / just" and the copular "is not simply" (#505) are gated: one flags only when another frame starts within three sentences in the same paragraph or when the text holds two or more minimizers; correlatives and technical "simply connected / typed" terms stay clean, and pairing runs on every match position before deduplication. Bare "rather than" and "X, not Y" stay judgment, as do `not only X but Y` / `not X but Y`, the countdown and clipped negative tail* |
 | `dev-blog-boilerplate` | Dev-blog boilerplate | Dev-blog boilerplate — *partial; literal-sense exclusion documented in SKILL.md* |
 | `launch-intro` | Launch-copy introduction | Launch-copy dramatic introductions — *partial; `Meet X` needs a launch-copy head, `Think X meets Y` only; bare `Enter X.`, bare `Meet X, your new [role]`, and `Say hello to X` stay judgment calls* |
 | `crowd-contrast` | Dramatized crowd contrast | Dramatized contrast against the crowd — *partial; dismissive-verb gate plus closed crowd list; literal simultaneity stays clean* |
 | `fake-casual-prop` | Fake-casual prop | Fake-casual register — *partial; six stage directions plus four wink parentheticals only; verdict closers, label openers, self-QA volleys, and `because of course it does` stay judgment calls* |
+| `tradeoff-free-promise` | Tradeoff-free promise | Tradeoff-free promises — *partial: "without sacrificing / compromising", an optional "on" and determiner, then one of quality, performance, security, flexibility, speed, control, accuracy, reliability, where the noun ends its phrase; concrete objects and the named-mechanism carve-out stay clean. "Without losing / requiring", unlisted qualities and frames without a joined "less/more" stay judgment. Zero authorship weight (#506)* |
+| `less-more-reframe` | "Less like X, more like Y" reframe | "Less like X, more like Y" reframes — *partial: the joined frame "less like / about / as X, and / but more like / about / as" with the same word on both sides, X at most 40 characters, outside double-quoted spans. A real comparison followed by its concrete difference is disclosed residue. Zero authorship weight: one study, one family (#507)* |
 
 > **Partial map:** `smart-punct-signature` is style-only. In `plain` mode it
 > requires curly punctuation, a prose em dash, an Oxford comma, the existing
@@ -86,7 +88,9 @@ prose statement of the engine `type` total against `TYPE_LABELS`.
 > `negation-chain` requires three short sentence-initial "no …" items; two-item
 > chains remain judgment calls.
 > `negative-parallelism` flags a plain contrast only with a second frame within
-> two sentences; a single "It isn't raining, it's snowing." stays clean.
+> three sentences; a single "It isn't raining, it's snowing." stays clean. A lone
+> minimizer contrast ("rather than merely", "is not simply") also stays clean
+> unless a second frame is near or two or more minimizers stack.
 
 ## B. Detector-only (stylometric / fingerprint — no skill prose)
 
@@ -111,6 +115,8 @@ mistake their absence for a coverage gap:
 - Promotional language
 - Context-dependent `actually` as a hollow intensifier *(delete it when it only adds emphasis; keep it when it carries a named correction or expectation gap). The same token performs both jobs, so matching it unconditionally would flag ordinary corrective prose.*
 - Sentence structure: split-sentence negation without a minimizer ("The headline isn't the speed. The real story is Y.") / multi-negation countdown / tailing negation / "not only X but Y" and "not X but Y" correlatives *(the joined "It's not X, it's Y" frame is `negative-parallelism` in §A)*
+- Mannered prose *(a figure of speech used where a literal phrase would say the same thing more exactly, e.g. "a dial worth turning" for "a parameter worth varying"; literary essays, columns, speeches, fiction, an established figurative voice and casual idioms pass. Judgment-only, no detector type (#508))*
+- Novelty inflation: descriptive compound labels *(nouns stacked into a name the text never explains, e.g. "the editorial-row layouts"; terms defined on first use, glossary entries, established domain compounds and terms the reader can work out from context pass. Judgment-only sub-rule of `novelty-inflation` (#509))*
 - Structural issues / Excessive structure / Inline-header lists / Numbered list inflation
 - Moral-adjective category errors (including ontological slop on assumptions, gratuitous universal quantifiers)
 - Invented contrast-pair mirroring

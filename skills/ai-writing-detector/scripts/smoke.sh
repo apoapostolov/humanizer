@@ -183,6 +183,8 @@ if (r.score === 0 && r.issue_count === 0) process.exit(4);
 if (r.reliability.engine_too_long) process.exit(5);
 "
 
+run_check "v3.41.0 new detector types + gated minimizer (#505-#507)" node "$ROOT/scripts/v3410-probe.js"
+
 run_check "check-engine-pin runs" bash -c "
   set +e
   out=\$(bash '$ROOT/scripts/check-engine-pin.sh' 2>&1)

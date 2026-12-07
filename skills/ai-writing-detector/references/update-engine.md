@@ -517,3 +517,42 @@ U+2028 / U+2029 runs.
 Verification: vendored `patterns.js` byte-identical to the tip blob, live and
 monorepo installs byte-identical, `bash scripts/smoke.sh` green (27 passed /
 0 failed) in both installs, `check-engine-pin.sh` note updated to the new tip.
+
+
+## 9. v3.41.0 absorb (2026-12-07) -- zero-weight detector types + gated minimizers
+
+Base `a5d6bae..v3.41.0` (`439a243`). Engine pin only: `scripts/patterns.js` and
+`scripts/validate.js` are byte-identical to the raw tag after EOL normalisation;
+the packaging banner on `validate.js` is preserved (strip-and-hash compare, not
+a banner overwrite). `detector/CATEGORIES.md` is an editorial adaptation, so the
+durable mappings were written into `references/categories.md` in house voice
+instead of vendoring the upstream file.
+
+Adopted (opinion):
+- `tradeoff-free-promise` (minor, adopted) and `less-more-reframe` (minor, adopted)
+  are both zero-authorship-weight detector types. They expand mechanical signal
+  coverage without touching score, label, probabilities or classification.
+- `negative-parallelism` minimizer "rather than merely / simply / just" and
+  "is not simply" (minor, adopted) are gated: one alone passes, two in a paragraph
+  or a nearby second frame fire. Pairing runs on every match position before
+  deduplication.
+- Mannered prose and descriptive compound labels (minor, adopted) are judgment
+  entries in `references/categories.md` section C; no regex is written for them.
+
+Held:
+- Upstream `--mode structure`, the pattern-catalog restructure into D1-D4, the
+  README reorganisation, the dogfooded `scripts/detect.js` / `diff-spans.js`
+  wrappers and the shipped Vale style pack. These are editorial/CLI machinery
+  outside this package's detector-only mission; simple-english already covers
+  mechanical form control, and the score-free contract stays untouched.
+
+Conflict decisions: none. The upstream zero-weight stance matches the house rule
+that a pattern common in human marketing copy cannot establish authorship.
+
+Probe: `scripts/v3410-probe.js` covers both new types with positive and negative
+spans, the lone-minimizer clean case, the two-minimizer firing case and the
+technical "simply connected / simply typed" carve-out. 11 checks, all pass.
+
+Verification: `bash scripts/smoke.sh` green (28 passed / 0 failed after wiring
+the new probe), `check-engine-pin.sh` note updated to `v3.41.0 (439a243)`, live
+and monorepo installs byte-identical on the vendored engine files.

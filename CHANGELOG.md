@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.10] - 2026-12-07
+
+### Changed
+
+- `ai-writing-detector` absorbs `conorbronsdon/avoid-ai-writing` `v3.41.0` (tag `439a243`, from engine pin `a5d6bae`). Engine pin only: `scripts/patterns.js` and `scripts/validate.js` are byte-identical to the tag after EOL normalisation (the packaging banner on `validate.js` is preserved). New detector types `tradeoff-free-promise` and `less-more-reframe` (both zero authorship weight), the minimizer forms of `negative-parallelism`, and the Mannered prose and descriptive-compound-label judgment entries are mapped in `references/categories.md`. The upstream structure mode, pattern-catalog rewrite, README reorganisation and Vale pack are held: they are editorial/CLI machinery outside this package's detector-only mission. Detector skill 1.3.4 -> 1.3.5; smoke 27 passed / 0 failed.
+- Package version 2.14.9 -> 2.14.10.
+
 ## [2.14.9] - 2026-11-28
 
 ### Changed
