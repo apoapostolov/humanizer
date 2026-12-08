@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.12] - 2026-12-08
+
+### Changed
+
+- `writing-prose` follows `vale-cli/vale` v3.30.0 (engine-only: markup block scopes and a new `Markdown` markdownlint package; no Microsoft style-pack rule or house-config change). WSL binary updated to 3.30.0 with 3.29.0 kept as backup, winget already 3.30.0; `vale sync` changed no tracked style files and the house gate is 5 passed / 0 failed on 3.30.0. Writing-prose skill 1.2.10 -> 1.2.11.
+- Package version 2.14.11 -> 2.14.12.
+
 ## [2.14.11] - 2026-12-08
 
 ### Changed

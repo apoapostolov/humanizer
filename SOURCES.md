@@ -17,13 +17,13 @@ from scratch when a pin exists: pull, then diff only what changed after
 | Field | Value |
 | --- | --- |
 | package | `apoapostolov/humanizer` (monorepo) |
-| package_version | `2.14.11` |
+| package_version | `2.14.12` |
 | package_path | `.` |
 | skills | `skills/humanizer/`, `skills/simple-english/`, `skills/ai-writing-detector/`, `skills/writing-prose/`, `skills/writing-voice/`, `skills/short-humanizer/` |
 | humanizer_skill_version | `1.7.14` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
 | simple_english_skill_version | `2.4.2` |
 | ai_writing_detector_skill_version | `1.3.6` |
-| writing_prose_skill_version | `1.2.10` |
+| writing_prose_skill_version | `1.2.11` |
 | writing_voice_skill_version | `1.1.0` (generic; the personalized Hermes copy stays at `~/.hermes/skills/user-profile/writing-voice`) |
 | short_humanizer_skill_version | `1.0.0` |
 | live_humanizer_path | `~/.hermes/skills/writing/humanizer` |
@@ -31,7 +31,7 @@ from scratch when a pin exists: pull, then diff only what changed after
 | live_ai_writing_detector_path | `~/.hermes/skills/writing/ai-writing-detector` |
 | live_writing_prose_path | `~/.hermes/skills/writing/writing-prose` |
 | live_short_humanizer_path | `~/.hermes/skills/writing/short-humanizer` |
-| last_sources_sync | `2026-12-08T17:05:00+02:00` |
+| last_sources_sync | `2026-12-08T17:31:00+02:00` |
 | last_package_release | `2026-08-17` (2.0.0, plain-english renamed to simple-english + upstream STE catalog merge) |
 
 ### Version bump policy (semver)
@@ -305,16 +305,16 @@ by the scan script via the GitHub releases API (no local clone needed).
 | status | `active_ingest` |
 | kind | `release_api` (Go binary + style packs; no vendored prose) |
 | repo | `https://github.com/vale-cli/vale` |
-| release_tag | `v3.29.0` |
-| release_url | `https://github.com/vale-cli/vale/releases/tag/v3.29.0` |
-| last_ingested_version | `3.29.0` |
-| last_ingested_at | `2026-11-28` |
-| last_checked_at | `2026-11-28T17:02:00+02:00` |
-| win11_winget | `3.29.0` installed (winget manifest caught up). WSL `~/.local/bin/vale` 3.29.0, previous binary kept as `~/.local/bin/.vale-3.28.1`. v3.29.0 adds engine capabilities only: LaTeX linting, built-in Typst, `IgnoredPaths`, digest-pinned packages and `.yaml` rule files. No Microsoft style-pack rule or house-config change, so `vale sync` is a no-op. Microsoft styles last re-synced on 3.27.0: `OxfordComma` gained false-positive guards (fronted prepositional phrase, `, such as`, `, in order to`, sentence-initial subject list) and the package now ships `LICENSE` with `license_files` in `meta.json`. The house config sets `Microsoft.OxfordComma = NO`, so no enabled rule changed; `vale test` is 5 passed / 0 failed on 3.28.1. |
+| release_tag | `v3.30.0` |
+| release_url | `https://github.com/vale-cli/vale/releases/tag/v3.30.0` |
+| last_ingested_version | `3.30.0` |
+| last_ingested_at | `2026-12-08` |
+| last_checked_at | `2026-12-08T17:31:00+02:00` |
+| win11_winget | `3.30.0` installed (winget manifest caught up). WSL `~/.local/bin/vale` 3.30.0, previous binary kept as `~/.local/bin/.vale-3.29.0`. v3.30.0 is an engine-only release: rules can lint a page's markup as well as its prose via new `raw & doc(...)` block scopes (`raw & doc(:heading)`, `:first-block`, `frontmatter`, `raw & url`/`code`/`emphasis`/`strong`/`delimiter`), driven by the existing extension points, plus a new `Markdown` package reproducing markdownlint rules. No Microsoft style-pack rule or house-config change, so `vale sync` changes no tracked style files (verified 2026-12-08). The house config sets `Microsoft.OxfordComma = NO`, so no enabled rule changed; `vale test` is 5 passed / 0 failed on 3.30.0. |
 | primary_paths | `vale/styles/` (Microsoft pack via `vale sync`), house config compat, release notes |
 | lands_in | `skills/writing-prose/vale/{vale.ini, styles/}`, `skills/writing-prose/scripts/vale-lint.sh`, WSL `~/.local/bin/vale`, Win11 winget `errata-ai.Vale` |
 | ingest_policy | On a newer release: update the WSL binary from the GitHub release asset; upgrade the Win11 winget package when its manifest catches up; re-run `vale sync` for style packs; verify the house config and gate still pass (`scripts/vale-lint.sh` on the sample set, then `vale --config vale/vale.ini` on a real draft); absorb only durable rule/config gains and keep the house style single-voice. Do not vendor the upstream binary into the skill tree. Pin updates are patch-only. |
-| next_check | On a release tag newer than `v3.29.0`, or when the winget manifest moves past 3.29.0. The house cases use the `.test.yml` extension (a `.tests.yml` file reports `no test cases found`, and `want` is a string rather than a list). 3.24.0, 3.25.1, 3.26.0 and 3.27.0 run the suite green. |
+| next_check | On a release tag newer than `v3.30.0`, or when the winget manifest moves past 3.30.0. The house cases use the `.test.yml` extension (a `.tests.yml` file reports `no test cases found`, and `want` is a string rather than a list). 3.24.0, 3.25.1, 3.26.0, 3.27.0 and 3.30.0 run the suite green. |
 
 ## Monitor-only sources
 
