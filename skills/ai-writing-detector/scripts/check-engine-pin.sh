@@ -20,7 +20,7 @@ echo "ai-writing-detector engine pin check"
 echo "skill_root=$ROOT"
 echo "patterns_sha=$(sha "$PAT_LOCAL")"
 echo "validate_sha=$(sha "$VAL_LOCAL")"
-echo "expected_upstream_tag=v3.41.0 (439a243): tradeoff-free-promise/less-more-reframe detector types, negative-parallelism minimizer forms, Mannered prose + descriptive compound labels judgment entries; see SOURCES.md"
+echo "expected_upstream_tag=tip 8a588e8 (post-v3.41.0): trailing-significance-participle + destination-gated hard-wrap-artifact types, claim-change validator warnings, tier2 watch adjectives + 4; see SOURCES.md"
 
 if [[ -z "$CLONE" ]]; then
   # Common layout — only used if present

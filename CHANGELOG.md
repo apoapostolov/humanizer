@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.11] - 2026-12-08
+
+### Changed
+
+- `ai-writing-detector` absorbs `conorbronsdon/avoid-ai-writing` tip `8a588e8` (38 untagged commits after `v3.41.0`/`439a243`). Engine pin only: `scripts/patterns.js` and `scripts/validate.js` are byte-identical to the tip after EOL normalisation, packaging banner on `validate.js` preserved. Two new zero-authorship-weight detector types `trailing-significance-participle` (#542) and destination-gated `hard-wrap-artifact` (#122, only fires when the caller passes `destination: 'literal-newlines'`), four new cluster-only Tier 2 watch adjectives (`dependable`, `clearer`, `practical`, `steady`) and non-blocking claim-change warnings in the preservation validator (`negation-flipped`, `negation-dropped`, `hedge-dropped`, `approximation-dropped`) are mapped in `references/categories.md`, alongside upstream's significance-inflation forms. Upstream's editorial SKILL.md rewrite (register-based em-dash guidance, cutoff-disclaimer reorder, Tier 1A rationale), cross-model-workflow doc and pattern-catalog expansion are held as editorial material outside this package's detector-only mission. Detector skill 1.3.5 -> 1.3.6; smoke 29 passed / 0 failed.
+- Package version 2.14.10 -> 2.14.11.
+
 ## [2.14.10] - 2026-12-07
 
 ### Changed

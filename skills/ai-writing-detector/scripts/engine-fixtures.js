@@ -358,7 +358,7 @@ test('#123: multiline blockquote masking preserves later source offsets', () => 
 
 test('#123: plain mode preserves legacy blockquote paragraph scoring', () => {
   const text = [
-    'We harness practical tools for ordinary work each morning.',
+    'We harness common tools for ordinary work each morning.',
     '> This quoted material should not count against the author.',
     '> It contains another quoted line for the detector.',
     'We navigate routine problems with care before the daily review.',

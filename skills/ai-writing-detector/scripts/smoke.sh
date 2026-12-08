@@ -185,6 +185,8 @@ if (r.reliability.engine_too_long) process.exit(5);
 
 run_check "v3.41.0 new detector types + gated minimizer (#505-#507)" node "$ROOT/scripts/v3410-probe.js"
 
+run_check "tip 8a588e8 two types + destination hard-wrap + claim warnings" node "$ROOT/scripts/vtip2-probe.js"
+
 run_check "check-engine-pin runs" bash -c "
   set +e
   out=\$(bash '$ROOT/scripts/check-engine-pin.sh' 2>&1)

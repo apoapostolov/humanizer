@@ -6,6 +6,7 @@
 - Vendored paths: `detector/patterns.js` → `scripts/patterns.js`,
   `detector/validate.js` → `scripts/validate.js`
 - License: MIT
+- Vendored engine pin: tip `8a588e8` (post-`v3.41.0`), absorbed 2026-12-08
 - Category research trail: upstream `detector/CATEGORIES.md` (rewritten locally
   as `references/categories.md`)
 

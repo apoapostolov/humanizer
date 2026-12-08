@@ -6,14 +6,14 @@ the skill, decide here whether it's regex-detectable (give it a detector `type`)
 or LLM-only judgment (mark it so). When you add a detector `type`, point it back
 at the skill section it enforces.
 
-The engine exposes 54 issue `type`s (see `TYPE_LABELS` in `patterns.js`). The
+The engine exposes 58 issue `type`s (see `TYPE_LABELS` in `patterns.js`). The
 skill has more `###` sections than that — the gap is **not** missing coverage,
 it's rules that are judgment calls a regex can't make. The three groups below
 account for every entry on both sides.
 
 Three counts coexist on purpose and should not be forced to match: the README's
 **pattern-category count** (the human-facing prose catalog, derived from SKILL.md
-and guarded in CI), the engine's **54 `type`s** (which split the vocabulary tiers
+and guarded in CI), the engine's **58 `type`s** (which split the vocabulary tiers
 and add stylometric signals), and SKILL.md's `###` sections (which also include
 writer-side tests with no detectable form). The
 `categories.test.js` enforces the engine ↔ this-file mapping, and checks every
@@ -23,7 +23,7 @@ prose statement of the engine `type` total against `TYPE_LABELS`.
 
 | Detector `type` | Label | SKILL.md section |
 |---|---|---|
-| `tier1` / `tier2` / `tier3` | AI vocabulary / Word cluster / Overused word | Words and phrases to replace (`tier3` fires per word at `max(3, floor(wordCount × 0.03))` uses of one listed form, so spread Tier 3 vocabulary stays clean; `load-bearing`: immediate abstract-noun allowlist only; literal, predicative, and unlisted forms pass; `technical` context mode suppresses eight technical-legitimate terms: `robust`, `comprehensive`, `seamless`, `ecosystem`, `leverage`, `facilitate`, `underpin`, `streamline`) |
+| `tier1` / `tier2` / `tier3` | AI vocabulary / Word cluster / Overused word | Words and phrases to replace (`tier2` matches each listed form exactly and fires only when two or more distinct entries share a paragraph, so a lone `practical` or `steady` stays clean; `tier3` fires per word at `max(3, floor(wordCount × 0.03))` uses of one listed form, so spread Tier 3 vocabulary stays clean; `load-bearing`: immediate abstract-noun allowlist only; literal, predicative, and unlisted forms pass; `technical` context mode suppresses eight technical-legitimate terms: `robust`, `comprehensive`, `seamless`, `ecosystem`, `leverage`, `facilitate`, `underpin`, `streamline`) |
 | `tier1-clarity` | Wordiness | Words and phrases to replace (Tier 1B) — *partial; `features` flags only as a verb. Versioned and year-led product subjects stay verbs ("This Windows 11 app features support for...", "In 2024 the library features..."). Counted and partitive plurals stay nouns ("The two platform features...", "All of the system features..."). Indirect-question and other plural-subject forms stay clean* |
 | `transition` | AI transition | Transition phrases to remove or rewrite |
 | `template-phrase` | Template phrase | Template phrases (avoid) — *partial; in the step-towards/forward shape, only the listed vague-praise adjectives (such as "major", "crucial", "significant") before "step" flag; neutral adjectives ("first", "small") stay clean regardless of the following goal* |
@@ -70,6 +70,7 @@ prose statement of the engine `type` total against `TYPE_LABELS`.
 | `crowd-contrast` | Dramatized crowd contrast | Dramatized contrast against the crowd — *partial; dismissive-verb gate plus closed crowd list; literal simultaneity stays clean* |
 | `fake-casual-prop` | Fake-casual prop | Fake-casual register — *partial; six stage directions plus four wink parentheticals only; verdict closers, label openers, self-QA volleys, and `because of course it does` stay judgment calls* |
 | `tradeoff-free-promise` | Tradeoff-free promise | Tradeoff-free promises — *partial: "without sacrificing / compromising", an optional "on" and determiner, then one of quality, performance, security, flexibility, speed, control, accuracy, reliability, where the noun ends its phrase; concrete objects and the named-mechanism carve-out stay clean. "Without losing / requiring", unlisted qualities and frames without a joined "less/more" stay judgment. Zero authorship weight (#506)* |
+| `trailing-significance-participle` | Trailing significance participle | Superficial -ing analyses — *partial: a comma, then a listed participle and a listed abstract noun within five words; literal readings and "ensuring"/"fostering" miss. Zero authorship weight (#542)* |
 | `less-more-reframe` | "Less like X, more like Y" reframe | "Less like X, more like Y" reframes — *partial: the joined frame "less like / about / as X, and / but more like / about / as" with the same word on both sides, X at most 40 characters, outside double-quoted spans. A real comparison followed by its concrete difference is disclosed residue. Zero authorship weight: one study, one family (#507)* |
 
 > **Partial map:** `smart-punct-signature` is style-only. In `plain` mode it
@@ -103,6 +104,7 @@ not as a phrase a human editor would look up:
 | `fnword-trigram-entropy` | Grammar repetition | Function-word trigram entropy |
 | `cross-para-burstiness` | Cross-paragraph rhythm | Sentence-length variance across paragraphs |
 | `normalization-flag` | Bypass-trick chars | Zero-width / homoglyph humanizer-bypass detection — *partial; the lookalike swap is decided per sentence and needs a sentence with no non-lookalike Cyrillic or Greek letter, so Russian technical prose beside English terms stays clean; fully substituted words beside Russian or Greek prose remain a documented limit* |
+| `hard-wrap-artifact` | Hard-wrapped prose run | Destination-gated layout signal: only fires when the caller passes `destination: 'literal-newlines'`; zero authorship weight and score, label and highlights stay unchanged |
 
 ## C. Skill-only (LLM judgment — no detector `type`)
 
@@ -110,6 +112,7 @@ Rules that require reading for meaning, so they live in the skill prose and are
 applied by the model, not the regex engine. Listed so future contributors don't
 mistake their absence for a coverage gap:
 
+- Significance inflation's hedge-then-puff, wider history, and influence-on-discussions forms *(keep factual follow-through and source-supported claims of importance or influence)*
 - Synonym cycling
 - Copula avoidance
 - Promotional language
