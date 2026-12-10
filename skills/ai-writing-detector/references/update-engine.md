@@ -556,3 +556,19 @@ technical "simply connected / simply typed" carve-out. 11 checks, all pass.
 Verification: `bash scripts/smoke.sh` green (28 passed / 0 failed after wiring
 the new probe), `check-engine-pin.sh` note updated to `v3.41.0 (439a243)`, live
 and monorepo installs byte-identical on the vendored engine files.
+
+## 10. tip 91e3d58 absorb (2026-12-10) -- figure-with-letters + HTML block protection
+
+Base `8a588e8..91e3d58` (40 untagged commits after `v3.41.0`/`439a243`). Engine pin only: `scripts/patterns.js` unchanged, `scripts/validate.js` byte-identical to the tip after EOL normalisation (packaging banner preserved, verified by strip-and-hash of the body against the raw blob).
+
+Adopted (minor, both non-blocking fidelity fixes):
+- #590 -- `NUMBER` matches only digits (with optional exponent), so figures with attached letters/units (`200ms`, `$5M`, `16GB`, `2nd`) compare by digits. `number-missing`/`number-added` now warn on a real digit change and stay silent on a spelling-out or unit-only change of the same figure; `2nd` -> `second` warns as `2` -> `two` already did.
+- #522/#588 -- `protectedRegions()` detects CommonMark HTML blocks (marker-ended types and type-6/7 tags), so re-indenting markup inside a block is protected like fenced/indented code. `claimProse()` masks only the markup, keeping claim text (comments included) visible to claim checks, so a dropped negation inside a comment still warns. Type-7 tags cannot interrupt a paragraph, so an autolink does not swallow it.
+
+Held: none new. The two changed primary paths were `CHANGELOG.md` and `detector/validate.js` only.
+
+Conflict decisions: none. Both fixes strengthen preservation fidelity without adding an authorship signal.
+
+Probe: `scripts/vtip3-probe.js` covers attached-unit digit warnings, figure equivalence, ordinal spelling-out, HTML re-indent protection, the html-block protected-region kind and a comment claim flip. 8 checks, all pass.
+
+Verification: `bash scripts/smoke.sh` green (30 passed / 0 failed); `check-engine-pin.sh` note updated to tip `91e3d58` (its `DRIFT validate.js` line is the known packaging-banner artifact, not real drift). Detector skill 1.3.6 -> 1.3.7; package version 2.14.12 -> 2.14.13.

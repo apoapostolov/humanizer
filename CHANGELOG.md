@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.13] - 2026-12-10
+
+### Changed
+
+- `ai-writing-detector` absorbs `conorbronsdon/avoid-ai-writing` tip `91e3d58` (40 untagged commits after `v3.41.0`/`439a243`). Engine pin only: `scripts/patterns.js` unchanged, `scripts/validate.js` byte-identical to the tip after EOL normalisation with the packaging banner preserved. Two preservation-validator fixes: `number-missing`/`number-added` compare only the digits of a figure so attached units (`200ms`, `$5M`, `16GB`, `2nd`) read consistently and a spelling-out of the same figure is silent (#590); `protectedRegions()` includes CommonMark HTML blocks so re-indenting markup inside one is not reported as a whitespace edit, while claim text inside a block, comments included, stays checked (#522). New behavioral probe `scripts/vtip3-probe.js`. Detector skill 1.3.6 -> 1.3.7; smoke 30 passed / 0 failed.
+- Package version 2.14.12 -> 2.14.13.
+
 ## [2.14.12] - 2026-12-08
 
 ### Changed

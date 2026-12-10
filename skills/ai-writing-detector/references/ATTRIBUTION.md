@@ -6,7 +6,7 @@
 - Vendored paths: `detector/patterns.js` → `scripts/patterns.js`,
   `detector/validate.js` → `scripts/validate.js`
 - License: MIT
-- Vendored engine pin: tip `8a588e8` (post-`v3.41.0`), absorbed 2026-12-08
+- Vendored engine pin: tip `91e3d58` (post-`v3.41.0`), absorbed 2026-12-10
 - Category research trail: upstream `detector/CATEGORIES.md` (rewritten locally
   as `references/categories.md`)
 
@@ -38,6 +38,8 @@
 | `scripts/v3422-probe.js` | Behavioral probes for the tip 9d5a999 absorb (#422) |
 | `scripts/vtip-probe.js` | Behavioral probes for the tip a5d6bae absorb (#140 Unicode out-of-the-box hyphens, U+2028/U+2029 bounded scan) |
 | `scripts/v3410-probe.js` | Behavioral probes for the v3.41.0 absorb (#505-#507 tradeoff-free-promise, less-more-reframe and gated negative-parallelism minimizers) |
+| `scripts/vtip2-probe.js` | Behavioral probes for the tip 8a588e8 absorb (new types, hard-wrap gate, claim-change warnings) |
+| `scripts/vtip3-probe.js` | Behavioral probes for the tip 91e3d58 absorb (#590 figure-with-letters comparison, #522 HTML-block whitespace protection) |
 | `scripts/analyze.js` | Production CLI |
 | `scripts/validate-cli.js` | Validate CLI + JSON schema wrapper |
 | `scripts/stylometry.mjs` | Stylometry CLI (measurements only, no verdict) |

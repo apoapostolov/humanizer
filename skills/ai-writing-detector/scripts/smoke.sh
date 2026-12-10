@@ -187,6 +187,8 @@ run_check "v3.41.0 new detector types + gated minimizer (#505-#507)" node "$ROOT
 
 run_check "tip 8a588e8 two types + destination hard-wrap + claim warnings" node "$ROOT/scripts/vtip2-probe.js"
 
+run_check "tip 91e3d58 figure-with-letters + HTML block protection (#590/#522)" node "$ROOT/scripts/vtip3-probe.js"
+
 run_check "check-engine-pin runs" bash -c "
   set +e
   out=\$(bash '$ROOT/scripts/check-engine-pin.sh' 2>&1)
