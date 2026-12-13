@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.14] - 2026-12-13
+
+### Changed
+
+- `ai-writing-detector` 1.3.8: absorbed avoid-ai-writing tip `4c6a9b4` (post-v3.41.0) engine delta. `validate.js` now keeps complete Markdown link destinations (nested parens, escaped punctuation, angle-bracket spaces, reference definitions) and adds advisory claim checks (role reversal, figure swaps, dropped/reversed conditions, endorsement additions, attribution/unit/limit changes) plus the existing negation/hedge/approximation checks. `patterns.js` low-TTR suggestion softened for second-language/term-accuracy cases. `categories.md` clarifies notability name-dropping to cover online-presence padding and coverage described by outlet type. SOURCES pin advanced to `4c6a9b4`. Held for editorial triage (not engine): SKILL.md `--voice-profile`/`--sample`/`--receipt` options and references/patterns.md additions.
+- `writing-prose` 1.2.12: followed vale `v3.31.0`. Updated Win11 vale binary and WSL `~/.local/bin/vale` to 3.31.0, ran `vale sync` (Microsoft style pack updated: AMPM/DateNumbers/Percentages/Terms/Vocab/We), verified house gate. Winget manifest still lags (shows 3.0.1 max); binary installed directly.
+
 ## [2.14.13] - 2026-12-10
 
 ### Changed

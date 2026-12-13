@@ -17,13 +17,13 @@ from scratch when a pin exists: pull, then diff only what changed after
 | Field | Value |
 | --- | --- |
 | package | `apoapostolov/humanizer` (monorepo) |
-| package_version | `2.14.13` |
+| package_version | `2.14.14` |
 | package_path | `.` |
 | skills | `skills/humanizer/`, `skills/simple-english/`, `skills/ai-writing-detector/`, `skills/writing-prose/`, `skills/writing-voice/`, `skills/short-humanizer/` |
 | humanizer_skill_version | `1.7.14` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
 | simple_english_skill_version | `2.4.2` |
-| ai_writing_detector_skill_version | `1.3.7` |
-| writing_prose_skill_version | `1.2.11` |
+| ai_writing_detector_skill_version | `1.3.8` |
+| writing_prose_skill_version | `1.2.12` |
 | writing_voice_skill_version | `1.1.0` (generic; the personalized Hermes copy stays at `~/.hermes/skills/user-profile/writing-voice`) |
 | short_humanizer_skill_version | `1.0.0` |
 | live_humanizer_path | `~/.hermes/skills/writing/humanizer` |
@@ -31,7 +31,7 @@ from scratch when a pin exists: pull, then diff only what changed after
 | live_ai_writing_detector_path | `~/.hermes/skills/writing/ai-writing-detector` |
 | live_writing_prose_path | `~/.hermes/skills/writing/writing-prose` |
 | live_short_humanizer_path | `~/.hermes/skills/writing/short-humanizer` |
-| last_sources_sync | `2026-12-10T17:01:00+02:00` |
+| last_sources_sync | `2026-12-13T21:20:00+03:00` |
 | last_package_release | `2026-08-17` (2.0.0, plain-english renamed to simple-english + upstream STE catalog merge) |
 
 ### Version bump policy (semver)
@@ -121,13 +121,13 @@ humanizer.
 | id | `avoid-ai-writing` |
 | status | `active_ingest` |
 | repo | `https://github.com/conorbronsdon/avoid-ai-writing` |
-| release_tag | `v3.41.0` (tip `91e3d58`, 40 untagged commits ahead) |
+| release_tag | `v3.41.0` (tip `4c6a9b4`, 49 untagged commits ahead) |
 | release_url | `https://github.com/conorbronsdon/avoid-ai-writing/releases/tag/v3.41.0` |
-| last_ingested_version | `3.41.0 (engine pin only: patterns.js unchanged, validate.js byte-identical to tip 91e3d58 after packaging banner; branch body strips packaging. New detector types tradeoff-free-promise and less-more-reframe, negative-parallelism minimizer forms, Mannered prose + descriptive compound labels judgment entries absorbed into references/categories.md. Full structure-mode/pattern-catalog/README rewrite held as editorial noise)` |
-| last_ingested_ref | `91e3d58` |
-| last_ingested_at | `2026-12-10T17:01:00+02:00` |
-| last_checked_at | `2026-12-10T17:01:00+02:00` |
-| compare_base | `91e3d58` |
+| last_ingested_version | `3.41.0+tip 4c6a9b4 (engine pin: patterns.js low-ttr suggestion updated; validate.js absorbed with packaging banner — markdownTargets/claimChanges/role-reversal/figure-swap/condition/attribution/unit/limit warnings, linear protectedRegions; CATEGORIES.md notability name-dropping clarified for online-presence padding and coverage-by-outlet-type. SKILL.md voice-profile/receipt and references/patterns.md editorial deltas held for humanizer-side triage.)` |
+| last_ingested_ref | `4c6a9b4` |
+| last_ingested_at | `2026-12-13T21:20:00+03:00` |
+| last_checked_at | `2026-12-13T21:20:00+03:00` |
+| compare_base | `4c6a9b4` |
 | local_clone | `avoid-ai-writing` |
 | clone_policy | third-party → `<git-ext>` only |
 | primary_paths | `SKILL.md`, `CHANGELOG.md`, `detector/CATEGORIES.md`, `detector/patterns.js`, `detector/validate.js`, `references/patterns.md`, `README.md` |
@@ -305,11 +305,11 @@ by the scan script via the GitHub releases API (no local clone needed).
 | status | `active_ingest` |
 | kind | `release_api` (Go binary + style packs; no vendored prose) |
 | repo | `https://github.com/vale-cli/vale` |
-| release_tag | `v3.30.0` |
-| release_url | `https://github.com/vale-cli/vale/releases/tag/v3.30.0` |
-| last_ingested_version | `3.30.0` |
-| last_ingested_at | `2026-12-08` |
-| last_checked_at | `2026-12-08T17:31:00+02:00` |
+| release_tag | `v3.31.0` |
+| release_url | `https://github.com/vale-cli/vale/releases/tag/v3.31.0` |
+| last_ingested_version | `3.31.0` |
+| last_ingested_at | `2026-12-13` |
+| last_checked_at | `2026-12-13T21:20:00+03:00` |
 | win11_winget | `3.30.0` installed (winget manifest caught up). WSL `~/.local/bin/vale` 3.30.0, previous binary kept as `~/.local/bin/.vale-3.29.0`. v3.30.0 is an engine-only release: rules can lint a page's markup as well as its prose via new `raw & doc(...)` block scopes (`raw & doc(:heading)`, `:first-block`, `frontmatter`, `raw & url`/`code`/`emphasis`/`strong`/`delimiter`), driven by the existing extension points, plus a new `Markdown` package reproducing markdownlint rules. No Microsoft style-pack rule or house-config change, so `vale sync` changes no tracked style files (verified 2026-12-08). The house config sets `Microsoft.OxfordComma = NO`, so no enabled rule changed; `vale test` is 5 passed / 0 failed on 3.30.0. |
 | primary_paths | `vale/styles/` (Microsoft pack via `vale sync`), house config compat, release notes |
 | lands_in | `skills/writing-prose/vale/{vale.ini, styles/}`, `skills/writing-prose/scripts/vale-lint.sh`, WSL `~/.local/bin/vale`, Win11 winget `errata-ai.Vale` |

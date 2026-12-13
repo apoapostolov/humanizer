@@ -1,7 +1,9 @@
 /**
  * Packaged in apoapostolov/humanizer as skills/ai-writing-detector/scripts/validate.js
  * Prefer scripts/validate-cli.js for CLI. Prefer humanizer for rewrites.
- *
+ * Upstream: conorbronsdon/avoid-ai-writing detector/validate.js (MIT).
+ */
+
 /**
  * Avoid AI Writing — preservation validator
  *
@@ -98,7 +100,6 @@ const AIDetectorValidate = (() => {
   const BLOCKQUOTE_BLOCK = /(?:^[ \t]*>[^\n]*(?:\n[ \t]*>[^\n]*)*)/gm;
   const MD_HEADING = /^(#{1,6})[ \t]+(.+?)[ \t]*$/gm;
   const URL = /https?:\/\/[^\s)>\]"'`]+/g;
-  const MD_LINK_TARGET = /\[[^\]\n]*\]\(([^)\s]+)[^)]*\)/g;
   const PATH = /(?:^|[\s(])((?:\.{0,2}\/)[A-Za-z0-9._~\-]+(?:\/[A-Za-z0-9._~\-]+)*|[A-Za-z]:\\[A-Za-z0-9._\\~\-]+)/g;
   // The digits and any exponent ("1e6"), without the unit, so "200ms" and
   // "200 ms" give the same figure. A trailing \b would skip every figure with
@@ -138,6 +139,73 @@ const AIDetectorValidate = (() => {
       }
     }
     return out.join('').replace(INLINE_CODE, (span) => ' '.repeat(span.length));
+  }
+
+  // Return UTF-16 offsets for both preservation and protectedRegions. A
+  // destination can include balanced parentheses or, inside <...>, spaces.
+  // Keep titles editable. Limit nesting to bound rescans of malformed input.
+  function markdownTargets(prose) {
+    const targets = [];
+    let offset = 0;
+    for (const line of prose.split('\n')) {
+      const destination = (from, definition) => {
+        let i = from;
+        while (line[i] === ' ' || line[i] === '\t') i++;
+        const angled = line[i] === '<';
+        if (angled) i++;
+        const start = i;
+        let depth = 0;
+        for (; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '\\' && /[!-/:-@[-`{-~]/.test(line[i + 1] || '')) {
+            i++;
+            continue;
+          }
+          if (angled) {
+            if (ch === '<') return;
+            if (ch === '>') break;
+          } else {
+            if (/\s/.test(ch)) break;
+            if (ch === '(' && ++depth > 32) return;
+            if (ch === ')' && --depth < 0) break;
+          }
+        }
+        if (start === i || depth > 0 || (angled && line[i] !== '>')) return;
+        const end = i;
+        if (angled) i++;
+        const sep = i;
+        while (line[i] === ' ' || line[i] === '\t') i++;
+        if (i > sep && (line[i] === '"' || line[i] === "'" || line[i] === '(')) {
+          const close = line[i] === '(' ? ')' : line[i];
+          for (i++; i < line.length && line[i] !== close; i++) {
+            if (line[i] === '\\') i++;
+          }
+          if (line[i] !== close) return;
+          i++;
+          while (line[i] === ' ' || line[i] === '\t') i++;
+        }
+        if (definition ? i < line.length && line[i] !== '\r' : line[i] !== ')') return;
+        targets.push([offset + start, offset + end]);
+        return i;
+      };
+
+      const ref = /^ {0,3}\[(?:\\.|[^\[\]\\])+\]:/.exec(line);
+      if (!ref || destination(ref[0].length, true) === undefined) {
+        let labels = 0;
+        for (let i = 0; i < line.length; i++) {
+          if (line[i] === '\\') {
+            i++;
+          } else if (line[i] === '[') {
+            labels++;
+          } else if (line[i] === ']' && labels) {
+            labels--;
+            if (line[i + 1] === '(') i = destination(i + 2, false) ?? i;
+          }
+        }
+      }
+      offset += line.length + 1;
+    }
+    return targets;
   }
 
   function normalizeUrl(u) {
@@ -927,10 +995,132 @@ const AIDetectorValidate = (() => {
 
   const halfOf = (scope, stems) => scope.filter((s) => stems.has(s)).length * 2 >= scope.length;
 
-  /**
-   * @returns {{flipped: string[], dropped: string[], hedges: string[], approximations: string[]}}
-   *   original sentences whose negation, hedge or approximation was lost
-   */
+  // Index exact frames only on unmatched sentences. Refuse ambiguous frames
+  // instead of guessing which replica a replacement belongs to. Each sentence
+  // contributes at most one key to each index, even with repeated figures.
+  function uniqueFrame(map, frame, value) {
+    map.set(frame, map.has(frame) ? null : value);
+  }
+
+  const UNITS = new Map([
+    ['ms', 'millisecond', 'milliseconds'], ['s', 'sec', 'secs', 'second', 'seconds'],
+    ['min', 'mins', 'minute', 'minutes'], ['h', 'hr', 'hrs', 'hour', 'hours'],
+    ['day', 'days'], ['week', 'weeks'], ['month', 'months'], ['year', 'years'],
+    ['mg', 'milligram', 'milligrams'], ['g', 'gram', 'grams'], ['kg', 'kilogram', 'kilograms'],
+    ['mm', 'millimeter', 'millimeters'], ['cm', 'centimeter', 'centimeters'],
+    ['km', 'kilometer', 'kilometers'], ['%', 'percent'], ['percentage point', 'percentage points'],
+    ['kb', 'kilobyte', 'kilobytes'], ['mb', 'megabyte', 'megabytes'], ['gb', 'gigabyte', 'gigabytes'],
+    ['thousand'], ['million'], ['billion'], ['trillion'],
+  ].flatMap((group) => group.map((unit) => [unit, group[0]])));
+  const UNIT = /^(%|percentage points?\b|[a-z]+\b)/;
+  const LIMIT = /\b(at least|at most|up to|no more than|no less than|more than|less than|fewer than) (?=[$€£]?\d)/;
+  const LIMIT_KIND = {
+    'at least': '>=', 'no less than': '>=', 'more than': '>',
+    'at most': '<=', 'up to': '<=', 'no more than': '<=', 'less than': '<', 'fewer than': '<',
+  };
+  const ATTRIBUTION = /^(?:According to ([A-Z][\w'-]*), |([A-Z][\w'-]*) (?:said|reported|claimed|confirmed|estimated) (?:that )?)(.+)$/;
+  const ENDORSEMENT = /^(?:our |the )?(?:customers|users|clients|reviewers|critics|participants|investors) (?:loved|praised|endorsed|recommended|applauded|welcomed) .+/;
+
+  // Match only a complete standalone result, not a substring that might
+  // still have its own restriction. Moving the condition stays silent.
+  function conditionParts(text) {
+    const front = /^(only if|if|unless|provided that|as long as) ([^,]+), (.+)$/.exec(text);
+    if (front) return { marker: front[1], condition: front[2], result: front[3] };
+    const tail = /,? (only if|if|unless|provided that|as long as) (.+)$/.exec(text);
+    return tail && { marker: tail[1], condition: tail[2], result: text.slice(0, tail.index) };
+  }
+
+  function indexClaims(sentences, skip) {
+    const frames = { roles: new Set(), figures: new Map(), units: new Map(), limits: new Map(),
+      speakers: new Map(), results: new Map(), conditions: new Map(), bodies: new Set() };
+    for (const { index, body } of sentences) {
+      if (skip.has(index)) continue;
+      const text = body.toLowerCase().replace(/[.!]$/, '');
+      frames.bodies.add(text);
+      const parts = conditionParts(text);
+      if (parts) {
+        const { marker, condition, result } = parts;
+        uniqueFrame(frames.results, result, body);
+        uniqueFrame(frames.conditions, JSON.stringify([condition, result]), { value: marker === 'unless', body });
+      }
+      const speaker = ATTRIBUTION.exec(body);
+      if (speaker && !STOPWORDS.has((speaker[1] || speaker[2]).toLowerCase())) {
+        uniqueFrame(frames.speakers, speaker[3].toLowerCase().replace(/[.!]$/, ''),
+          { value: speaker[1] || speaker[2], body });
+      }
+      const role = /^([A-Z][\w'-]*) (paid|hired|sued|acquired|owes|owns|bought|sold|lent|sent) ([A-Z][\w'-]*)(?=[ .!?]|$)(.*)$/.exec(body);
+      if (role && role[1] !== role[3]) {
+        const [, subject, verb, object, rest] = role;
+        frames.roles.add(`${object} ${verb} ${subject}${rest}`.replace(/[.!]$/, ''));
+      }
+      const numbers = [...text.matchAll(NUMBER)];
+      if (numbers.length !== 1 || !/[a-z]/.test(text)) continue;
+      const number = numbers[0][0];
+      uniqueFrame(frames.figures, text.replace(NUMBER, '#'), { number, body });
+      const limit = LIMIT.exec(text);
+      const bare = limit ? text.slice(0, limit.index) + text.slice(limit.index + limit[0].length) : text;
+      const value = limit ? LIMIT_KIND[limit[1]] : null;
+      uniqueFrame(frames.limits, bare, { value, body });
+
+      const end = numbers[0].index + number.length;
+      const tail = text.slice(end).trimStart();
+      const unit = UNIT.exec(tail);
+      if (unit && UNITS.has(unit[0])) {
+        uniqueFrame(frames.units, text.slice(0, end) + '#' + tail.slice(unit[0].length),
+          { value: UNITS.get(unit[0]), body });
+      }
+    }
+    return frames;
+  }
+
+  function changedValues(source, target) {
+    const changes = [];
+    for (const [frame, old] of source) {
+      const next = target.get(frame);
+      if (old && next && old.value !== next.value) {
+        changes.push(`"${old.body}" → "${next.body}"`);
+      }
+    }
+    return changes;
+  }
+
+  function claimChanges(before, after, kept, used) {
+    const source = indexClaims(before, kept);
+    const target = indexClaims(after, used);
+    const reversed = before.filter(s => !kept.has(s.index) && target.roles.has(s.body.replace(/[.!]$/, ''))).map(s => s.body);
+    const moves = new Set();
+    const swapped = [];
+    for (const [frame, old] of source.figures) {
+      const next = target.figures.get(frame);
+      if (old && next && old.number !== next.number) moves.add(`${old.number}:${next.number}`);
+    }
+    for (const [frame, old] of source.figures) {
+      const next = target.figures.get(frame);
+      if (old && next && moves.has(`${next.number}:${old.number}`)) swapped.push(old.body);
+    }
+    const droppedConditions = [];
+    for (const [result, body] of source.results) {
+      if (body && target.bodies.has(result) && !target.results.has(result)) droppedConditions.push(body);
+    }
+    // Require every source sentence to survive. A reviewer's paraphrase
+    // or a sentence split is not sufficient evidence of a new endorsement.
+    const endorsements = [];
+    if (before.length && kept.size === before.length && after.length > before.length) {
+      const existing = new Set(before.map(s => s.body.toLowerCase().replace(/[.!]$/, '')));
+      for (const s of after) {
+        const text = s.body.toLowerCase().replace(/[.!]$/, '');
+        if (!used.has(s.index) && !existing.has(text) && ENDORSEMENT.test(text) && !text.endsWith('?')) {
+          endorsements.push(s.body);
+        }
+      }
+    }
+    return { reversed, swapped, droppedConditions, endorsements,
+      reversedConditions: changedValues(source.conditions, target.conditions),
+      speakers: changedValues(source.speakers, target.speakers),
+      units: changedValues(source.units, target.units),
+      limits: changedValues(source.limits, target.limits) };
+  }
+
   function claimInvariants(original, rewritten) {
     const before = claimSentences(original);
     const after = claimSentences(rewritten);
@@ -962,7 +1152,7 @@ const AIDetectorValidate = (() => {
         kept.add(sentence.index);
       }
     }
-    const out = { flipped: [], dropped: [], hedges: [], approximations: [] };
+    const out = { ...claimChanges(before, after, kept, used), flipped: [], dropped: [], hedges: [], approximations: [] };
     for (const sentence of before) {
       if (sentence.stems.size === 0 || kept.has(sentence.index)) continue;
       const negations = claimNegations(sentence);
@@ -1103,11 +1293,11 @@ const AIDetectorValidate = (() => {
     // ── URLs, compared with AI tracking parameters stripped from both sides. ──
     const origUrls = [
       ...extractAll(URL, origProse),
-      ...extractAll(MD_LINK_TARGET, origProse),
+      ...markdownTargets(origProse).map(([start, end]) => origProse.slice(start, end)),
     ].map(normalizeUrl);
     const newUrls = [
       ...extractAll(URL, newProse),
-      ...extractAll(MD_LINK_TARGET, newProse),
+      ...markdownTargets(newProse).map(([start, end]) => newProse.slice(start, end)),
     ].map(normalizeUrl);
     const lostUrls = missingFrom(origUrls, newUrls);
     if (lostUrls.length) {
@@ -1159,6 +1349,30 @@ const AIDetectorValidate = (() => {
 
     // ── Claim polarity and certainty, per aligned sentence. ──
     const claims = claimInvariants(original, rewritten);
+    if (claims.reversed.length) {
+      warn('roles-reversed', `Possible subject and object reversal. Check who did what in the source: ${quoteSample(claims.reversed)}.`);
+    }
+    if (claims.swapped.length) {
+      warn('figures-swapped', `Two figures appear to have traded places. Check the source: ${quoteSample(claims.swapped)}.`);
+    }
+    if (claims.droppedConditions.length) {
+      warn('condition-dropped', `A result now appears without its original condition. Check the source: ${quoteSample(claims.droppedConditions)}.`);
+    }
+    if (claims.reversedConditions.length) {
+      warn('condition-reversed', `Check whether the condition now has the opposite meaning: ${sample(claims.reversedConditions, 3)}.`);
+    }
+    if (claims.endorsements.length) {
+      warn('endorsement-added', `The rewrite adds a possible endorsement. Check for supporting evidence: ${quoteSample(claims.endorsements)}.`);
+    }
+    if (claims.speakers.length) {
+      warn('attribution-changed', `Check who made the claim: ${sample(claims.speakers, 3)}.`);
+    }
+    if (claims.units.length) {
+      warn('unit-changed', `A figure kept its digits but changed units or scale: ${sample(claims.units, 3)}.`);
+    }
+    if (claims.limits.length) {
+      warn('limit-changed', `Check the changed numeric bound: ${sample(claims.limits, 3)}.`);
+    }
     if (claims.flipped.length) {
       warn('negation-flipped', `Possible reversed claim: the matching rewritten sentence uses the same content words with no negation over them: ${quoteSample(claims.flipped)}. Verify against the source; a bound such as "at most" or an antonym can be correct.`);
     }
@@ -1366,9 +1580,7 @@ const AIDetectorValidate = (() => {
       add('table', lineStarts[first], lineStarts[last] + lines[last].length);
     }
     for (const m of prose.matchAll(URL)) add('url', m.index, m.index + m[0].length);
-    for (const m of prose.matchAll(new RegExp(MD_LINK_TARGET.source, 'gd'))) {
-      add('link-target', m.indices[1][0], m.indices[1][1]);
-    }
+    for (const [start, end] of markdownTargets(prose)) add('link-target', start, end);
     return regions.sort((a, b) => a.start - b.start || a.end - b.end);
   }
 
