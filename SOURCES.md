@@ -17,10 +17,10 @@ from scratch when a pin exists: pull, then diff only what changed after
 | Field | Value |
 | --- | --- |
 | package | `apoapostolov/humanizer` (monorepo) |
-| package_version | `2.14.14` |
+| package_version | `2.14.15` |
 | package_path | `.` |
 | skills | `skills/humanizer/`, `skills/simple-english/`, `skills/ai-writing-detector/`, `skills/writing-prose/`, `skills/writing-voice/`, `skills/short-humanizer/` |
-| humanizer_skill_version | `1.7.14` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
+| humanizer_skill_version | `1.7.15` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
 | simple_english_skill_version | `2.4.2` |
 | ai_writing_detector_skill_version | `1.3.8` |
 | writing_prose_skill_version | `1.2.12` |
@@ -31,7 +31,7 @@ from scratch when a pin exists: pull, then diff only what changed after
 | live_ai_writing_detector_path | `~/.hermes/skills/writing/ai-writing-detector` |
 | live_writing_prose_path | `~/.hermes/skills/writing/writing-prose` |
 | live_short_humanizer_path | `~/.hermes/skills/writing/short-humanizer` |
-| last_sources_sync | `2026-12-13T21:20:00+03:00` |
+| last_sources_sync | `2026-12-14T17:01:00+02:00` |
 | last_package_release | `2026-08-17` (2.0.0, plain-english renamed to simple-english + upstream STE catalog merge) |
 
 ### Version bump policy (semver)
@@ -121,12 +121,12 @@ humanizer.
 | id | `avoid-ai-writing` |
 | status | `active_ingest` |
 | repo | `https://github.com/conorbronsdon/avoid-ai-writing` |
-| release_tag | `v3.41.0` (tip `4c6a9b4`, 49 untagged commits ahead) |
-| release_url | `https://github.com/conorbronsdon/avoid-ai-writing/releases/tag/v3.41.0` |
-| last_ingested_version | `3.41.0+tip 4c6a9b4 (engine pin: patterns.js low-ttr suggestion updated; validate.js absorbed with packaging banner — markdownTargets/claimChanges/role-reversal/figure-swap/condition/attribution/unit/limit warnings, linear protectedRegions; CATEGORIES.md notability name-dropping clarified for online-presence padding and coverage-by-outlet-type. SKILL.md voice-profile/receipt and references/patterns.md editorial deltas held for humanizer-side triage.)` |
-| last_ingested_ref | `4c6a9b4` |
-| last_ingested_at | `2026-12-13T21:20:00+03:00` |
-| last_checked_at | `2026-12-13T21:20:00+03:00` |
+| release_tag | `v3.42.0` (tag `1ae1baa`; engine pin unchanged at tip `4c6a9b4`) |
+| release_url | `https://github.com/conorbronsdon/avoid-ai-writing/releases/tag/v3.42.0` |
+| last_ingested_version | `3.42.0 (version-marker release; tag diff 4c6a9b4..1ae1baa over primary_paths is CHANGELOG.md version header + two tooling Fixed bullets (diff-spans.js spacing, playground CRLF) and SKILL.md version 3.41.0->3.42.0. No detector engine file changed, so the engine pin stays at 4c6a9b4 and ai-writing-detector needs no change.)` |
+| last_ingested_ref | `1ae1baa` |
+| last_ingested_at | `2026-12-14T17:01:00+02:00` |
+| last_checked_at | `2026-12-14T17:01:00+02:00` |
 | compare_base | `4c6a9b4` |
 | local_clone | `avoid-ai-writing` |
 | clone_policy | third-party → `<git-ext>` only |
@@ -152,12 +152,12 @@ git -C avoid-ai-writing diff a5d6bae7c0d..origin/main -- SKILL.md CHANGELOG.md d
 | id | `blader-humanizer` |
 | status | `active_ingest` |
 | repo | `https://github.com/blader/humanizer` |
-| release_tag | `v4.0.0` |
-| release_url | `https://github.com/blader/humanizer/releases/tag/v4.0.0` |
-| last_ingested_version | `4.0.0 tip (a48c60c)` |
-| last_ingested_ref | `a48c60c2a3f7` |
-| last_ingested_at | `2026-11-19T17:05:00+02:00` |
-| last_checked_at | `2026-11-19T17:05:00+02:00` |
+| release_tag | `v5.0.0` |
+| release_url | `https://github.com/blader/humanizer/releases/tag/v5.0.0` |
+| last_ingested_version | `5.0.0 tip (a7d8ee0)` |
+| last_ingested_ref | `a7d8ee075f06` |
+| last_ingested_at | `2026-12-14T17:01:00+02:00` |
+| last_checked_at | `2026-12-14T17:01:00+02:00` |
 | local_clone | `blader-humanizer` |
 | clone_policy | third-party → `<git-ext>` only |
 | primary_paths | `SKILL.md`, `README.md`, examples, changelog if present |

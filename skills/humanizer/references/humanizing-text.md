@@ -32,6 +32,14 @@ Before changing the prose, record its contract:
 - characteristic directness, warmth, skepticism, humor, or roughness
 - required length, structure, formatting, and publication style
 
+Copy direct quotations exactly, including punctuation and the writer's original
+single or double quote marks; no style rule applies inside a quotation. Leave
+titles, proper names, and phrases under discussion alone. Keep the writer's
+conclusion at its original strength: in a style edit, copy any disputed conclusion
+verbatim and save objections for a separate review or fact-check. Preserve the
+difference between a cause and a correlation, a plan and a promise, and an
+attempt and a result.
+
 Separate defects from identity. A blunt draft should remain blunt. A technical
 draft should remain precise. A personal draft may be uneven because the writer is
 thinking, not because the prose is broken.

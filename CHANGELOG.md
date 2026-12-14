@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.15] - 2026-12-14
+
+### Changed
+
+- `humanizer` 1.7.15: absorbed blader-humanizer v5.0.0 durable preservation gains into `references/humanizing-text.md` (copy direct quotations exactly, including original single/double quote marks, with no style rule inside a quote; keep a disputed conclusion verbatim in a style edit and save objections for review/fact-check; preserve cause vs correlation, plan vs promise, attempt vs result). Standing reject retained: v5 still says to add a known fact absent from sources, which stays rejected. v5 dropped its hard em/en dash ban, aligning with the house stance, so no dash-rule change. Held: the wholesale pattern Before/After rewrite and README sponsorship/badge churn.
+- `ai-writing-detector`: avoided v3.42.0 pin-only; tag diff over detector engine paths is empty, engine pin stays at tip `4c6a9b4`. SOURCES advanced to v3.42.0.
+- Package version 2.14.14 -> 2.14.15.
+
 ## [2.14.14] - 2026-12-13
 
 ### Changed
