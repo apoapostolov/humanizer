@@ -21,14 +21,14 @@ writer, explain a procedure plainly, or check a draft for familiar AI prose
 signals. Choose the skill for the job in front of you; a mixed document does
 not need to pass through the whole suite.
 
-## Current source: 2.14.15
+## Current source: 2.14.16
 
 Short Humanizer is the compact 26-tell rewrite. It keeps every claim and
 strips the common AI habits without loading the full humanizer catalog. Use
 it when context is tight. Use Humanizer when the draft needs voice work,
 chase mode, or a stubborn audit.
 
-The latest GitHub release is 2.14.15; the current source tree matches it.
+The latest GitHub release is 2.14.16; the current source tree matches it.
 
 See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
@@ -36,7 +36,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
 | Need | Skill | Version |
 | --- | --- | --- |
-| Preserve a writer's voice while removing stiff or generic prose | [`humanizer`](skills/humanizer/) | `1.7.15` |
+| Preserve a writer's voice while removing stiff or generic prose | [`humanizer`](skills/humanizer/) | `1.7.16` |
 | Write procedures, errors, runbooks, and clear technical sections | [`simple-english`](skills/simple-english/) | `2.4.2` |
 | Scan for AI-writing signals, measure prose shape, or verify that an edit preserved structure | [`ai-writing-detector`](skills/ai-writing-detector/) | `1.3.3` |
 | Draft reader-facing prose with a deterministic Vale review gate | [`writing-prose`](skills/writing-prose/) | `1.2.7` |

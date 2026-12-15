@@ -49,7 +49,7 @@ a flag means in detect mode.
 | cutting-edge | latest, newest, advanced |
 | leverage (verb) | use |
 | pivotal | important, key, critical |
-| underscores | highlights, shows |
+| underscores | shows, highlights (cut a trailing "…, underscoring its importance" tail instead of swapping the participle) |
 | meticulous / meticulously | careful, detailed, precise |
 | seamless / seamlessly | smooth, easy, without friction |
 | game-changer / game-changing | changes how [X] works, or name what changed and why it matters |
@@ -62,7 +62,7 @@ a flag means in detect mode.
 | vibrant | lively, active, or name what is active |
 | thriving | growing, active, or cite a number |
 | despite challenges… continues to thrive | keeps growing despite [named difficulty], or name the challenge and the response |
-| showcasing | showing, demonstrating, or cut the clause |
+| showcasing | cut the clause, or showing / demonstrating when the object is concrete |
 | deep dive / dive into | look at, examine, explore |
 | unpack / unpacking | explain, break down, walk through |
 | bustling | busy, active, or name what makes it busy |

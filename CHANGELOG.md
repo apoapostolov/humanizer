@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.16] - 2026-12-15
+
+### Changed
+
+- `humanizer` 1.7.16: absorbed avoid-ai-writing tip `be9d873` editorial gains. Added a judgment-only "Vague connection" tell to `references/pattern-catalog.md` (a person or organization tied to a role or institution by "associated with" / "connected with" with the relationship left out; write the named relationship, flag the gap, never invent one, keep the statistical/cultural/plain-modifier carve-outs; sourced to Wikipedia's "Signs of AI writing", no detector rule, no measured human baseline). Refined the "showcasing" and "underscores" fix rows in `references/vocabulary-tiers.md` to put "cut the clause" first and cut a trailing ", underscoring its importance" participle. Both stay clarity judgments, not authorship proof.
+- Held: the `be9d873` detector engine delta (list-item fence scanner rewrite accepting CRLF, standalone single-line HTML comments and ignore-marker pairs; `--!>` masked in HTML-block claim checks). It breaks 4 of the 278 vendored engine fixtures pinned to the older `9d5a999` test snapshot, and the new upstream test suite depends on `snapshots.js` + `differential-snapshots.json` which this package deliberately does not vendor. Engine pin stays at tip `4c6a9b4`; re-vendor needs a deliberate fixture/harness regeneration. A pre-existing defect in local `scripts/vtip3-probe.js` (it asserts `200ms -> 20ms` yields no warning, contradicted by upstream's own pin test) keeps the detector smoke red at 29 passed / 1 failed independently of this pass.
+- Package version 2.14.15 -> 2.14.16.
+
 ## [2.14.15] - 2026-12-14
 
 ### Changed

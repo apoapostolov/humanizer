@@ -1138,6 +1138,22 @@ Check these publication-level patterns after the prose itself is sound:
   highlight, underscore, showcase, foster, or ensure something without evidence.
 - **Vague attribution:** Name the source behind *experts say*, *critics argue*, or
   *reports suggest*, or remove the borrowed authority.
+- **Vague connection:** A person or organization tied to a role, institution, or
+  movement by *associated with*, *connected with*, *connected to*, *in connection
+  with*, or *in association with*, with the actual relationship left out ("was
+  associated with the leadership of Harbor Labs"). When the source names the
+  relationship, write it; when it does not, flag the gap. Do not upgrade the
+  phrase to a specific role or invent a relationship. Treat it as P1 when it hides
+  a role the source states, P2 otherwise. Keep these phrases where they are not
+  standing in for a missing relationship: statistical association ("the variant
+  is associated with higher risk"), a stated cultural association ("red is
+  associated with good fortune"), the plain modifier ("costs associated with the
+  migration"), and "in connection with" in ordinary legal or news English
+  ("arrested in connection with the robbery"). Judgment only, no detector rule:
+  the phrase is common in scientific, medical, and legal writing, and what
+  matters is the missing relationship, which a pattern cannot see. Source:
+  Wikipedia's "Signs of AI writing" (editorial, no model family named, no human
+  baseline measured).
 - **Notability roll call:** Replace outlet names, follower counts, and prestige
   claims with the relevant statement, work, or event.
 - **Formulaic challenges and prospects:** Replace generic obstacles, resilience,

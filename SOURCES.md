@@ -17,10 +17,10 @@ from scratch when a pin exists: pull, then diff only what changed after
 | Field | Value |
 | --- | --- |
 | package | `apoapostolov/humanizer` (monorepo) |
-| package_version | `2.14.15` |
+| package_version | `2.14.16` |
 | package_path | `.` |
 | skills | `skills/humanizer/`, `skills/simple-english/`, `skills/ai-writing-detector/`, `skills/writing-prose/`, `skills/writing-voice/`, `skills/short-humanizer/` |
-| humanizer_skill_version | `1.7.15` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
+| humanizer_skill_version | `1.7.16` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
 | simple_english_skill_version | `2.4.2` |
 | ai_writing_detector_skill_version | `1.3.8` |
 | writing_prose_skill_version | `1.2.12` |
@@ -31,7 +31,7 @@ from scratch when a pin exists: pull, then diff only what changed after
 | live_ai_writing_detector_path | `~/.hermes/skills/writing/ai-writing-detector` |
 | live_writing_prose_path | `~/.hermes/skills/writing/writing-prose` |
 | live_short_humanizer_path | `~/.hermes/skills/writing/short-humanizer` |
-| last_sources_sync | `2026-12-14T17:01:00+02:00` |
+| last_sources_sync | `2026-12-15T17:01:00+02:00` |
 | last_package_release | `2026-08-17` (2.0.0, plain-english renamed to simple-english + upstream STE catalog merge) |
 
 ### Version bump policy (semver)
@@ -121,12 +121,12 @@ humanizer.
 | id | `avoid-ai-writing` |
 | status | `active_ingest` |
 | repo | `https://github.com/conorbronsdon/avoid-ai-writing` |
-| release_tag | `v3.42.0` (tag `1ae1baa`; engine pin unchanged at tip `4c6a9b4`) |
+| release_tag | `v3.42.0` (tag `1ae1baa`; engine pin unchanged at tip `4c6a9b4`; editorial absorbed from tip `be9d873`) |
 | release_url | `https://github.com/conorbronsdon/avoid-ai-writing/releases/tag/v3.42.0` |
-| last_ingested_version | `3.42.0 (version-marker release; tag diff 4c6a9b4..1ae1baa over primary_paths is CHANGELOG.md version header + two tooling Fixed bullets (diff-spans.js spacing, playground CRLF) and SKILL.md version 3.41.0->3.42.0. No detector engine file changed, so the engine pin stays at 4c6a9b4 and ai-writing-detector needs no change.)` |
-| last_ingested_ref | `1ae1baa` |
-| last_ingested_at | `2026-12-14T17:01:00+02:00` |
-| last_checked_at | `2026-12-14T17:01:00+02:00` |
+| last_ingested_version | `v3.42.0 + editorial tip be9d873 (v3.42.0 tag diff 4c6a9b4..1ae1baa over primary_paths is CHANGELOG.md version header + two tooling Fixed bullets, no engine file change, so the engine pin stayed at 4c6a9b4. Tip be9d873 4c6a9b4..be9d873 editorial gains absorbed into humanizer: new judgment-only "Vague connection" catalog entry sourced to Wikipedia Signs of AI writing (no detector rule, no measured baseline), and concrete "showcasing"/"underscores" fix suggestions that put "cut the clause" first and cut a trailing ", underscoring its importance" participle instead of swapping it. Engine delta in the same range (list-item fence scanner rewrite accepting CRLF, standalone single-line HTML comments and ignore-marker pairs; `--!>` masked in HTML-block claim checks) HELD, not vendored: it breaks 4 of the 278 vendored engine fixtures pinned to the older 9d5a999 test snapshot, and the new upstream patterns.test.js depends on snapshots.js + differential-snapshots.json which this package deliberately does not vendor. Re-vendor needs a deliberate fixture/harness regeneration.)` |
+| last_ingested_ref | `be9d8731c83dd12d0b0c11e1340f44afb0daaea2` |
+| last_ingested_at | `2026-12-15T17:01:00+02:00` |
+| last_checked_at | `2026-12-15T17:01:00+02:00` |
 | compare_base | `4c6a9b4` |
 | local_clone | `avoid-ai-writing` |
 | clone_policy | third-party → `<git-ext>` only |
