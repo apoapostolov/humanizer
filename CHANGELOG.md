@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.17] - 2026-12-16
+
+### Changed
+
+- `humanizer` 1.7.17: absorbed avoid-ai-writing tip `2da78ab` editorial gain. Widened the "Vague attribution" delivery/provenance tell in `references/pattern-catalog.md` to name the *industry analysts say* / *industry reports show* / *industry insiders believe* forms alongside *experts say* / *critics argue* / *reports suggest*; upstream sources the form to Mintlify's docs style guide. Still a clarity judgment, not an authorship signal or detector rule.
+- Held: the `be9d873..2da78ab` detector engine delta (vague-attribution unnamed-source regex and CommonMark indented-code list fence). Engine pin stays at tip `4c6a9b4`; re-vendor still needs the fixture/harness regeneration. No detector or report-layer file changed this pass, so no new smoke or probe.
+- `writing-prose` follows vale `v3.32.0` by pin only: "rules that are programs" (script rules with once-only setup, token patterns, link/section/vocabulary access, shared modules). No Microsoft style-pack rule or house-config gain; `vale sync` and the house gate are unchanged, and the binary/winget upgrade is held. Skill stays 1.2.12.
+- Package version 2.14.16 -> 2.14.17.
+
 ## [2.14.16] - 2026-12-15
 
 ### Changed

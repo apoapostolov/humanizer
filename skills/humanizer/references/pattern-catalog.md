@@ -1136,8 +1136,9 @@ Check these publication-level patterns after the prose itself is sound:
 
 - **Superficial `-ing` analysis:** Remove participial tails that claim to
   highlight, underscore, showcase, foster, or ensure something without evidence.
-- **Vague attribution:** Name the source behind *experts say*, *critics argue*, or
-  *reports suggest*, or remove the borrowed authority.
+- **Vague attribution:** Name the source behind *experts say*, *critics argue*,
+  *reports suggest*, *industry leaders agree*, *industry analysts say*, *industry reports
+  show*, or *industry insiders believe*, or remove the borrowed authority.
 - **Vague connection:** A person or organization tied to a role, institution, or
   movement by *associated with*, *connected with*, *connected to*, *in connection
   with*, or *in association with*, with the actual relationship left out ("was
