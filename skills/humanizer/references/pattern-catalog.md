@@ -1335,6 +1335,43 @@ preference is stated elsewhere in the source pass. When the judgment cannot be
 reconstructed safely, keep it and report the gap. (Adapted from the
 avoid-ai-writing post-v3.38.0 tip, MIT.)
 
+## Absorbed tell 111: blader v5.0.1 surface forms
+
+The v5.0.1 prose pass tightened its own rules around staged setups, verdict
+closers, and mixed quote marks. These are surface forms for tells already in
+this catalog, not new signals. The rewritten Before/After examples stay held:
+this catalog carries its own examples.
+
+**111a. Compressed verdict closers.** A passage ends on *That is the real win*,
+*Let that sink in*, *This matters because...*, a closing *Overall* or
+*Ultimately*, or the same event drawn out into tiny sentences followed by a
+one-line payoff. Name the outcome instead. Preserve a writer's established
+rhythm and a consequence the reader could not infer.
+
+**111b. Deep-saying metaphors.** *At its core*, *what really matters*, *the
+deeper issue*, *the currency of*, and *the architecture of* make an ordinary
+claim sound profound. A metaphor that makes an unfamiliar idea easier to
+understand can stay. Say what happened when the image only adds weight.
+
+**111c. Staged announcement and objection.** *I'm thrilled to announce*, *Let's
+dive in*, *Here's the thing*, *Honestly?*, and *the part worth sharing* announce
+the next sentence; name what the vague *the part* points to. *I'm not saying*,
+*don't get me wrong*, *some might say*, and *a tempting approach would be*
+introduce an objection nobody raised. Keep a tradeoff the reader faces or a real
+objection the writer answers. *Look* and *honestly* can be ordinary speech.
+
+**111d. Cluster carve-outs.** *Less X, more Y* and *rather than simply* join the
+negative-then-positive forms in pattern 9, as does a denial followed by a
+correction in the next sentence. Keep three real list items with their order and
+relative importance; watch for the same habit across paragraphs, each with an
+example, an imagined benefit, and a lesson. Keep hyphens and dashes in code,
+commands, paths, URLs, numeric ranges, and established notation such as
+20–25 °C, 7–2, and pp. 12–18. Keep ordinary hedges such as
+*perhaps* and *tends to* when they are precise, and preserve supported
+uncertainty, scope, safety notices, legal conditions, and corrections. These are
+weak-alone tells: a single match proves nothing. (Surface forms and carve-outs
+adapted from blader/humanizer v5.0.1, MIT.)
+
 For before-and-after demonstrations, load [examples.md](examples.md). For tiered
 word replacements, load [vocabulary-tiers.md](vocabulary-tiers.md). For detect
 or edit modes and severity triage, load [ai-ism-audit.md](ai-ism-audit.md).

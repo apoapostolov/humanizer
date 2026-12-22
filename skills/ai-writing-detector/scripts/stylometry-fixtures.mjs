@@ -5,7 +5,7 @@
  * The pinned numbers in the parity block were produced by humanizer-lint
  * (`node scripts/analyze.mjs --file`) on the same text at vendoring time:
  * v1.5.1 for the metric block, re-confirmed unchanged at v1.6.0, plus the
- * v1.6.0 relative-link case below. They exist so a future edit to the ported metric code cannot drift
+ * v1.6.0 relative-link case, plus the 8f6836a link-label bound case. They exist so a future edit to the ported metric code cannot drift
  * silently away from the definitions the numbers claim to implement.
  */
 
@@ -186,6 +186,15 @@ check('batch mode keeps one report per file', () => {
 check('quiet mode prints one line per file', () => {
   const out = run(['--quiet', fixture('quiet-a.md', PARITY_TEXT), fixture('quiet-b.md', NGRAM_TEXT)]);
   assert(out.trim().split('\n').length === 2, `expected two lines, got ${out}`);
+});
+
+check('unpaired long bracket run stays linear and is not stripped as a link', () => {
+  const input = `${'['.repeat(100000)}${'a'.repeat(50000)}${']'.repeat(100000)}\n`;
+  const started = Date.now();
+  const r = report(fixture('brackets.md', input));
+  const elapsed = Date.now() - started;
+  assert(elapsed < 10000, `unpaired bracket input took ${elapsed} ms`);
+  assert(r.measurement.word_count === 1, `expected only the 50k 'a' run as prose, got ${r.measurement.word_count}`);
 });
 
 process.stdout.write(`\n${pass} passed, ${fail} failed\n`);

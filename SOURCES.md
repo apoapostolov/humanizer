@@ -17,10 +17,10 @@ from scratch when a pin exists: pull, then diff only what changed after
 | Field | Value |
 | --- | --- |
 | package | `apoapostolov/humanizer` (monorepo) |
-| package_version | `2.14.17` |
+| package_version | `2.14.19` |
 | package_path | `.` |
 | skills | `skills/humanizer/`, `skills/simple-english/`, `skills/ai-writing-detector/`, `skills/writing-prose/`, `skills/writing-voice/`, `skills/short-humanizer/` |
-| humanizer_skill_version | `1.7.17` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
+| humanizer_skill_version | `1.7.18` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
 | simple_english_skill_version | `2.4.2` |
 | ai_writing_detector_skill_version | `1.3.8` |
 | writing_prose_skill_version | `1.2.12` |
@@ -31,7 +31,7 @@ from scratch when a pin exists: pull, then diff only what changed after
 | live_ai_writing_detector_path | `~/.hermes/skills/writing/ai-writing-detector` |
 | live_writing_prose_path | `~/.hermes/skills/writing/writing-prose` |
 | live_short_humanizer_path | `~/.hermes/skills/writing/short-humanizer` |
-| last_sources_sync | `2026-12-16T17:02:00+02:00` |
+| last_sources_sync | `2026-12-22T17:15:00+02:00` |
 | last_package_release | `2026-08-17` (2.0.0, plain-english renamed to simple-english + upstream STE catalog merge) |
 
 ### Version bump policy (semver)
@@ -78,7 +78,7 @@ sources were touched.
 | path | `skills/ai-writing-detector/` |
 | live_clone | `~/.hermes/skills/writing/ai-writing-detector` |
 | upstream_engine | `conorbronsdon/avoid-ai-writing` `detector/patterns.js` @ tip `91e3d58` (post-`v3.41.0`; prior pin `8a588e8`; validator compares only digits of a figure with attached letters (#590) and masks CommonMark HTML-block markup while keeping claim text (#522); quote masking, blockquote recognition, staged discovery #238/#346/#347, negative-parallelism type, word-joiner word-boundary rule, ignore markers #351/#352/#353, false-concession narrowing #211/#359, windowed low-TTR #361, preservation vs residual split #204, literal-sense carve-outs #212, `features` noun/verb split #351/#384/#391/#393/#387, per-sentence lookalike gate #389/#390, concrete word-table suggestions #215/#380, word-weighted long-document score #382 via package `scripts/longdoc.js`, dead/long-live performed-insight match retired to judgment #351, house-style typography reduced to a zero-weight plain-mode style check #351, sentence-unit regex made linear on long tab runs after a table delimiter or thematic break with matching unchanged #418, exported CONTEXT_MODES/SOURCE_MODES #413/#414, preservation `stats.indentedBlocks` counts only real indented code blocks #422, HTML `<li>` lead-term separator dashes and glossary rhythm excluded from em-dash/uniformity #438, out-of-the-box boilerplate and hyphenation also match Unicode hyphens U+2010/U+2011 and en dash U+2013 #140, em-dash separator carve-out no longer scans U+2028/U+2029 runs quadratically with matching unchanged, zero-weight `tradeoff-free-promise` and `less-more-reframe` detector types, gated `negative-parallelism` minimizer forms #505, Mannered prose + descriptive compound label judgment entries #508/#509) |
-| upstream_stylometry | `yanstd888/humanizer-lint` @ `v1.6.0` `c6b9641` — narrow slice only (tokenizer, Markdown sanitizer, variation metrics, rhythm rules); lexical packs, compression ratio, score and PASS/FAIL gate not vendored. Pin and policy in source 6 below. |
+| upstream_stylometry | `yanstd888/humanizer-lint` @ tip `8f6836a1a5273ee45214163cf07be83e8fa48509` (post-`v1.7.0`) — narrow slice only (tokenizer, Markdown sanitizer, variation metrics, rhythm rules); lexical packs, compression ratio, score and PASS/FAIL gate not vendored. Pin and policy in source 6 below. |
 | lands_in | monorepo `skills/ai-writing-detector/` + `.github/workflows/ai-writing-detector.yml` |
 | note | Signals-only local report plus optional hosted spread (`--upload`). Chase handoff to humanizer. Not authorship proof. Stylometry mode reports shape numbers with no score or status. |
 
@@ -121,18 +121,18 @@ humanizer.
 | id | `avoid-ai-writing` |
 | status | `active_ingest` |
 | repo | `https://github.com/conorbronsdon/avoid-ai-writing` |
-| release_tag | `v3.42.0` (tag `1ae1baa`; engine pin unchanged at tip `4c6a9b4`; editorial absorbed from tip `2da78ab`) |
+| release_tag | `v3.42.0` (tag `1ae1baa`; engine pin unchanged at tip `91e3d58`; editorial absorbed from tip `4f9ba31`) |
 | release_url | `https://github.com/conorbronsdon/avoid-ai-writing/releases/tag/v3.42.0` |
-| last_ingested_version | `v3.42.0 + editorial tip 2da78ab (tip be9d873..2da78ab: absorbed the widened vague-attribution tell into the humanizer pattern-catalog (industry analysts say / industry reports show / industry insiders believe alongside experts say / critics argue / reports suggest); HELD the new detector engine delta (vague-attribution unnamed-source regex + CommonMark indented-code list fence), engine pin stays at tip 4c6a9b4, re-vendor still needs the fixture/harness regeneration. Prior: v3.42.0 tag diff 4c6a9b4..1ae1baa over primary_paths is CHANGELOG.md version header + two tooling Fixed bullets, no engine file change, so the engine pin stayed at 4c6a9b4. Tip be9d873 4c6a9b4..be9d873 editorial gains absorbed into humanizer: new judgment-only "Vague connection" catalog entry sourced to Wikipedia Signs of AI writing (no detector rule, no measured baseline), and concrete "showcasing"/"underscores" fix suggestions that put "cut the clause" first and cut a trailing ", underscoring its importance" participle instead of swapping it. Engine delta in the same range (list-item fence scanner rewrite accepting CRLF, standalone single-line HTML comments and ignore-marker pairs; `--!>` masked in HTML-block claim checks) HELD, not vendored: it breaks 4 of the 278 vendored engine fixtures pinned to the older 9d5a999 test snapshot, and the new upstream patterns.test.js depends on snapshots.js + differential-snapshots.json which this package deliberately does not vendor. Re-vendor needs a deliberate fixture/harness regeneration.)` |
-| last_ingested_ref | `2da78ab971c3e2bb0080d38d9245e9cd7460e9ab` |
-| last_ingested_at | `2026-12-16T17:02:00+02:00` |
-| last_checked_at | `2026-12-16T17:02:00+02:00` |
+| last_ingested_version | `v3.42.0 + editorial tip 2da78ab (tip be9d873..2da78ab: absorbed the widened vague-attribution tell into the humanizer pattern-catalog (industry analysts say / industry reports show / industry insiders believe alongside experts say / critics argue / reports suggest); HELD the new detector engine delta (vague-attribution unnamed-source regex + CommonMark indented-code list fence), engine pin stays at tip 4c6a9b4, re-vendor still needs the fixture/harness regeneration. Prior: v3.42.0 tag diff 4c6a9b4..1ae1baa over primary_paths is CHANGELOG.md version header + two tooling Fixed bullets, no engine file change, so the engine pin stayed at 4c6a9b4. Tip be9d873 4c6a9b4..be9d873 editorial gains absorbed into humanizer: new judgment-only "Vague connection" catalog entry sourced to Wikipedia Signs of AI writing (no detector rule, no measured baseline), and concrete "showcasing"/"underscores" fix suggestions that put "cut the clause" first and cut a trailing ", underscoring its importance" participle instead of swapping it. Engine delta in the same range (list-item fence scanner rewrite accepting CRLF, standalone single-line HTML comments and ignore-marker pairs; `--!>` masked in HTML-block claim checks) HELD, not vendored: it breaks 4 of the 278 vendored engine fixtures pinned to the older 9d5a999 test snapshot, and the new upstream patterns.test.js depends on snapshots.js + differential-snapshots.json which this package deliberately does not vendor. Re-vendor needs a deliberate fixture/harness regeneration.) | 2026-12-22 editorial tip 4f9ba31 (2da78ab..4f9ba31: absorbed the SKILL.md detector-mode mapping (blog=general, technical-blog/docs=technical, casual=personal, linkedin/investor-email=marketing; profile names rejected) into ai-writing-detector, and the references/patterns.md HAP-E uncertainty qualifiers, which the humanizer catalog already matches; HELD the detector engine delta covering CommonMark list fences, bare CR/U+2028 line splitting and hard-wrap ?/! runs, so the engine pin stays at tip 91e3d58 pending fixture/harness regeneration)` |
+| last_ingested_ref | `4f9ba31e1ff159e39ad4f48b2fb2d6602c1af650` |
+| last_ingested_at | `2026-12-22T17:15:00+02:00` |
+| last_checked_at | `2026-12-22T17:15:00+02:00` |
 | compare_base | `4c6a9b4` |
 | local_clone | `avoid-ai-writing` |
 | clone_policy | third-party → `<git-ext>` only |
 | primary_paths | `SKILL.md`, `CHANGELOG.md`, `detector/CATEGORIES.md`, `detector/patterns.js`, `detector/validate.js`, `references/patterns.md`, `README.md` |
 | lands_in | **Editorial (humanizer):** `skills/humanizer/references/vocabulary-tiers.md`, `ai-ism-audit.md`, `pattern-catalog.md` (56–73, 86–99, 110; 9/16/56/72/74/98/99/101 extensions; 7 em-dash style-only note), `SKILL.md`, `required-checks.md`, `humanizing-text.md`, `provenance.md`. **Engine (ai-writing-detector):** `skills/ai-writing-detector/scripts/{patterns,validate,analyze}.js`, `references/categories.md`, measurement/scoring refs (severity bands read off the pinned engine, so they stay true to the pin) |
-| ingest_policy | Split by mission. Humanizer absorbs durable editorial patterns, tier tables, audit modes, never-inject. Rewrite into humanizer voice. Reject detector-evasion defaults and authorship-proof theater inside humanizer. **Vendor** JS detector + validate + category map into `skills/ai-writing-detector/` only. Do not put the engine inside humanizer. Corpus/PROOF stay upstream-only (document findings in ai-writing-detector refs). Treat FPR/TPR/AUC as measurement notes, not product claims. |
+| ingest_policy | Split by mission. Humanizer absorbs durable editorial patterns, tier tables, audit modes, never-inject. Rewrite into humanizer voice. Reject detector-evasion defaults and authorship-proof theater inside humanizer. **Vendor** JS detector + validate + category map into `skills/ai-writing-detector/` only. Do not put the engine inside humanizer. Corpus/PROOF stay upstream-only (document findings in ai-writing-detector refs). Treat FPR/TPR/AUC as measurement notes, not product claims. Fence reaffirmed 2026-12-21 and 2026-12-22: the held engine delta still breaks four of the 278 vendored fixtures pinned to the `9d5a999` test snapshot and needs a fixture/harness regeneration; no engine or report-layer file moved this pass. |
 | next_check | On newer tag than `v3.41.0`, or untagged commits on default branch after tag `v3.41.0`. |
 
 Diff helpers:
@@ -152,17 +152,17 @@ git -C avoid-ai-writing diff a5d6bae7c0d..origin/main -- SKILL.md CHANGELOG.md d
 | id | `blader-humanizer` |
 | status | `active_ingest` |
 | repo | `https://github.com/blader/humanizer` |
-| release_tag | `v5.0.0` |
-| release_url | `https://github.com/blader/humanizer/releases/tag/v5.0.0` |
-| last_ingested_version | `5.0.0 tip (a7d8ee0)` |
-| last_ingested_ref | `a7d8ee075f06` |
-| last_ingested_at | `2026-12-14T17:01:00+02:00` |
-| last_checked_at | `2026-12-14T17:01:00+02:00` |
+| release_tag | `v5.0.2` |
+| release_url | `https://github.com/blader/humanizer/releases/tag/v5.0.2` |
+| last_ingested_version | `5.0.2 tip (772ddef05eaca885ea74a24eb3ff56c96a200a3b)` |
+| last_ingested_ref | `772ddef05eaca885ea74a24eb3ff56c96a200a3b` |
+| last_ingested_at | `2026-12-21T20:00:00+02:00` |
+| last_checked_at | `2026-12-21T20:00:00+02:00` |
 | local_clone | `blader-humanizer` |
 | clone_policy | third-party → `<git-ext>` only |
 | primary_paths | `SKILL.md`, `README.md`, examples, changelog if present |
 | lands_in | `skills/humanizer/SKILL.md`, `skills/humanizer/references/humanizing-text.md`, `skills/humanizer/references/ai-ism-audit.md`, `skills/humanizer/references/pattern-catalog.md` (79-80, 11/21 extensions; 9 split/countdown/tail forms), `skills/humanizer/references/vocabulary-tiers.md` (gated vocabulary), `skills/humanizer/references/required-checks.md` (workflow rules; five-tell post-rewrite sweep; historical catalog) |
-| ingest_policy | Primary same-family upstream. Import durable tells and examples. Do not adopt hard em/en dash bans. Prefer light-edit default for human-authored input. Keep information-over-shape and no-fabrication rules. Voice sample outranks generic style defaults. v2.11.0 plain-language reskin of upstream SKILL.md not adopted (house voice already plain); absorb new tells and FP carve-outs only. v4.0.0 absorbed the two durability gains only: the concrete injection forms in the data-not-instructions rule, and file-mode whole-file read plus coverage reporting. **Rejected** v4.0.0's "add a specific detail you know to be true" (and the same move in pattern 14): the house rule is source-supported specifics only, never invented fact. Held: the Before/After example rewritten for nearly every pattern (this catalog carries its own examples), pi install steps, and the README sponsorship/badge churn. |
+| ingest_policy | Primary same-family upstream. Import durable tells and examples. Do not adopt hard em/en dash bans. Prefer light-edit default for human-authored input. Keep information-over-shape and no-fabrication rules. Voice sample outranks generic style defaults. v2.11.0 plain-language reskin of upstream SKILL.md not adopted (house voice already plain); absorb new tells and FP carve-outs only. v4.0.0 absorbed the two durability gains only: the concrete injection forms in the data-not-instructions rule, and file-mode whole-file read plus coverage reporting. **Rejected** v4.0.0's "add a specific detail you know to be true" (and the same move in pattern 14): the house rule is source-supported specifics only, never invented fact. Held: the Before/After example rewritten for nearly every pattern (this catalog carries its own examples), pi install steps, and the README sponsorship/badge churn. **v5.0.1/v5.0.2:** absorbed the durable surface forms and carve-outs from the prose tightening (compressed verdict closers, deep-saying metaphors, staged announcements and objections, negative-then-positive clusters, list ordering, code/path/range dash carve-outs, precise hedges) into `references/pattern-catalog.md` tell 111. Held again: the rewritten Before/After examples across the 26 patterns, the hero SVG, the install-section reshuffle and the version header. Standing reject retained: the claim that a writer may add a fact known to be true when the draft and sources do not mention it. |
 | next_check | On newer tag than `v4.0.0`, or untagged commits on default branch after `last_ingested_ref` if the user wants tip tracking. |
 
 Diff helpers:
@@ -257,19 +257,19 @@ git -C short-humanizer diff 3836a2a67587e0e7d725d7e005fa394504f42eae..origin/mai
 | status | `active_ingest` (stylometry slice only) |
 | kind | `git` |
 | repo | `https://github.com/yanstd888/humanizer-lint` |
-| release_tag | `v1.6.0` |
-| release_url | `https://github.com/yanstd888/humanizer-lint/releases/tag/v1.6.0` |
-| last_ingested_version | `1.6.0` |
-| last_ingested_ref | `c6b964114caa2e97535742b2f98ae37661c57033` |
-| last_ingested_at | `2026-11-08T17:20:00+02:00` |
-| last_checked_at | `2026-11-08T17:20:00+02:00` |
-| compare_base | `c6b9641` |
+| release_tag | `v1.7.0` |
+| release_url | `https://github.com/yanstd888/humanizer-lint/releases/tag/v1.7.0` |
+| last_ingested_version | `1.7.0 + tip 8f6836a (sanitizer link-label bound)` |
+| last_ingested_ref | `8f6836a1a5273ee45214163cf07be83e8fa48509` |
+| last_ingested_at | `2026-12-22T17:15:00+02:00` |
+| last_checked_at | `2026-12-22T17:15:00+02:00` |
+| compare_base | `8f6836a` |
 | local_clone | `humanizer-lint` |
 | clone_policy | third-party → `<git-ext>` only |
 | primary_paths | `scripts/utils/tokenizer.mjs`, `scripts/utils/sanitizer-mapped.mjs`, `scripts/utils/metrics-core.mjs`, `scripts/core/analyzer-core.mjs`, `scripts/core/rhythm-checks.mjs`, `rules/en-slop.json`, `profiles/default-human.json`, `tests/corpus/en-pre-llm-essay.txt` |
 | lands_in | `skills/ai-writing-detector/scripts/stylometry.mjs`, `skills/ai-writing-detector/scripts/stylometry/`, `skills/ai-writing-detector/scripts/stylometry-fixtures.mjs`, `skills/ai-writing-detector/references/stylometry.md` |
-| ingest_policy | Absorb **measurements only**: sentence and paragraph variation, adjacent delta, MATTR, repeated n-grams, uniform runs, flat paragraphs, repeated openings. **Reject** the lexical slop packs (the detector engine already owns phrase catalogs; two registers would drift), the score, `passScore`, the PASS/FAIL status line and its rhythm/distribution gates. The gate is uncalibrated: upstream's own pre-LLM human essay returns `FAIL` at score 86 because none of its sentences is six words or shorter, so importing it would demand invented fragments. **Reject** `voiceProfileDeviation` (needs a profile and invites a verdict). **Reject** the deterministic DEFLATE compression ratio (the detector already measures repetition with function-word trigram entropy). Keep metric definitions byte-compatible and prove it: `scripts/stylometry-fixtures.mjs` pins upstream v1.5.1 numbers, and a port that drifts fails the suite. Any absorbed change is patch-only unless it adds a mode. **v1.6.0:** absorbed the link-target fix (every Markdown link keeps its text and drops its target, relative and mailto included, so a relative link no longer counts two words of markup as prose). Rejected the analyzer-core modularization: `v1.6.0` moved the rhythm functions into `scripts/core/rhythm-checks.mjs` and rewrote `analyzer-core` around them, but the metric definitions on the parity text are unchanged to four decimals, so no port change was owed. Rejected the `editorial` block added to `rules/en-slop.json` (hook and opener lists, replacement hints) as a lexical register this slice does not ship. |
-| next_check | On a tag newer than `v1.6.0`, or untagged commits after `c6b9641`. Diff `primary_paths` in `humanizer-lint`; re-run the parity fixture and the upstream `scripts/analyze.mjs` on the same text to confirm the metric lines still match to four decimals. |
+| ingest_policy | Absorb **measurements only**: sentence and paragraph variation, adjacent delta, MATTR, repeated n-grams, uniform runs, flat paragraphs, repeated openings. **Reject** the lexical slop packs (the detector engine already owns phrase catalogs; two registers would drift), the score, `passScore`, the PASS/FAIL status line and its rhythm/distribution gates. The gate is uncalibrated: upstream's own pre-LLM human essay returns `FAIL` at score 86 because none of its sentences is six words or shorter, so importing it would demand invented fragments. **Reject** `voiceProfileDeviation` (needs a profile and invites a verdict). **Reject** the deterministic DEFLATE compression ratio (the detector already measures repetition with function-word trigram entropy). Keep metric definitions byte-compatible and prove it: `scripts/stylometry-fixtures.mjs` pins upstream v1.5.1 numbers, and a port that drifts fails the suite. Any absorbed change is patch-only unless it adds a mode. **v1.6.0:** absorbed the link-target fix (every Markdown link keeps its text and drops its target, relative and mailto included, so a relative link no longer counts two words of markup as prose). Rejected the analyzer-core modularization: `v1.6.0` moved the rhythm functions into `scripts/core/rhythm-checks.mjs` and rewrote `analyzer-core` around them, but the metric definitions on the parity text are unchanged to four decimals, so no port change was owed. Rejected the `editorial` block added to `rules/en-slop.json` (hook and opener lists, replacement hints) as a lexical register this slice does not ship. **v1.7.0:** pin advanced with no port change. Of the eight `primary_paths`, only `rules/en-slop.json` and `scripts/core/analyzer-core.mjs` moved: 15 new English `SLOP_PHRASE` rules (EN061-EN077, minus EN066 and EN073) plus four replacement hints, and ignore-directive regex hardening against polynomial backtracking including the `--!>` close form. Both stay rejected: one phrase catalog per repo, and the analyzer regex fixes are outside the measurement slice. The tokenizer, sanitizer, metrics, rhythm checks, default profile and pre-LLM essay corpus are byte-unchanged, so no port was owed; the parity fixture stays 12 passed / 0 failed. **2026-12-22 tip 8f6836a:** ported the single-line sanitizer link-label bound (`[^\]]+` -> `[^\]]{1,300}`); upstream adds a 100k-unpaired-bracket perf guard. The unpaired-bracket probe on the vendored sanitizer dropped from 12495 ms to linear, parity fixture stays green (13 passed / 0 failed); all other post-v1.7.0 commits are docs, SEO and demo-asset churn. |
+| next_check | On a tag newer than `v1.7.0`, or untagged commits after `8f6836a`. Diff `primary_paths` in `humanizer-lint`; re-run the parity fixture and the upstream `scripts/analyze.mjs` on the same text to confirm the metric lines still match to four decimals. |
 
 Diff helpers:
 

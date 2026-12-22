@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.19] - 2026-12-22
+
+### Changed
+
+- `ai-writing-detector` 1.3.8: absorbed avoid-ai-writing editorial tip `4f9ba31` (`2da78ab..4f9ba31`). Added the `--context` mode mapping to the detector skill so profile names such as `blog` are not passed to a command that rejects them; upstream's `references/patterns.md` HAP-E uncertainty qualifiers were already matched by the humanizer catalog and needed no edit. **Held:** the detector engine delta (CommonMark list fences, bare CR/U+2028 line splitting, hard-wrap `?`/`!` runs), because re-vendoring still requires regenerating four of the 278 fixtures pinned to the `9d5a999` snapshot; engine pin stays at tip `91e3d58`.
+- Ported humanizer-lint tip `8f6836a` (post-`v1.7.0`): bounded the vendored Markdown sanitizer link-label regex to 300 characters. Upstream added a 100k-unpaired-bracket perf guard; the same input took 12495 ms before the port and stays under the 10 s budget after it. Added a behavioral fixture; the parity suite is 13 passed / 0 failed.
+- Ships the previously uncommitted 2.14.18 blader-humanizer v5.0.2 tell 111 and humanizer-lint v1.7.0 pin work together with this pass. Package version 2.14.17 -> 2.14.19.
+
+## [2.14.18] - 2026-12-21
+
+### Changed
+
+- `humanizer` 1.7.18: absorbed blader-humanizer v5.0.1 and v5.0.2 (tip `772ddef05eaca885ea74a24eb3ff56c96a200a3b`). Added tell 111 to `references/pattern-catalog.md` with the durable surface forms and carve-outs from the upstream prose tightening: compressed verdict closers, deep-saying metaphors, staged announcements and objections, negative-then-positive clusters, list ordering, code/path/range dash carve-outs, and precise hedges. These stay clarity prompts, not authorship signals. Held: the rewritten Before/After examples across the 26 patterns, the hero SVG, install-section churn and the version header; the standing reject on adding a fact absent from the source is unchanged.
+- `humanizer-lint` pin advanced to v1.7.0 (`55318cc867589e5f1ca5cc34572afb049419e683`) with no port change. Of the eight `primary_paths`, only `rules/en-slop.json` and `scripts/core/analyzer-core.mjs` moved: 15 new English `SLOP_PHRASE` rules plus replacement hints, and ignore-directive regex hardening. Both stay rejected: one phrase catalog per repo, and analyzer regex fixes are outside the measurement slice. Tokenizer, sanitizer, metric, rhythm and corpus files are byte-identical; `scripts/stylometry-fixtures.mjs` is 12 passed / 0 failed. Detector skill stays 1.3.8.
+- Held: the avoid-ai-writing detector engine fence stays at tip `91e3d58`. The held delta still breaks four of the 278 vendored fixtures pinned to the `9d5a999` test snapshot and needs a fixture/harness regeneration; `check-engine-pin.sh` still reports the same expected tag and exit 0. No engine or report-layer file changed.
+- Package version 2.14.17 -> 2.14.18.
+
 ## [2.14.17] - 2026-12-16
 
 ### Changed
@@ -508,7 +525,7 @@ note.
   bounds the same way `---` already was, so surrounding blocks do not share
   homoglyph evidence (#390).
 - Detect mode cites only catalog patterns, groups by canonical P-tiers
-  (transitions such as "Moreover" are P2), and keeps sub-threshold weak
+  (transitions such as `Moreover` are P2), and keeps sub-threshold weak
   matches in Assessment rather than Issues found (#323). Humanizer's detect
   contract follows that wording.
 - Engine fixtures refresh to 270 cases at tip `2dc826f`.
