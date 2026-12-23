@@ -17,13 +17,13 @@ from scratch when a pin exists: pull, then diff only what changed after
 | Field | Value |
 | --- | --- |
 | package | `apoapostolov/humanizer` (monorepo) |
-| package_version | `2.14.19` |
+| package_version | `2.14.20` |
 | package_path | `.` |
 | skills | `skills/humanizer/`, `skills/simple-english/`, `skills/ai-writing-detector/`, `skills/writing-prose/`, `skills/writing-voice/`, `skills/short-humanizer/` |
 | humanizer_skill_version | `1.7.18` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
 | simple_english_skill_version | `2.4.2` |
 | ai_writing_detector_skill_version | `1.3.8` |
-| writing_prose_skill_version | `1.2.12` |
+| writing_prose_skill_version | `1.2.13` |
 | writing_voice_skill_version | `1.1.0` (generic; the personalized Hermes copy stays at `~/.hermes/skills/user-profile/writing-voice`) |
 | short_humanizer_skill_version | `1.0.0` |
 | live_humanizer_path | `~/.hermes/skills/writing/humanizer` |
@@ -31,7 +31,7 @@ from scratch when a pin exists: pull, then diff only what changed after
 | live_ai_writing_detector_path | `~/.hermes/skills/writing/ai-writing-detector` |
 | live_writing_prose_path | `~/.hermes/skills/writing/writing-prose` |
 | live_short_humanizer_path | `~/.hermes/skills/writing/short-humanizer` |
-| last_sources_sync | `2026-12-22T17:15:00+02:00` |
+| last_sources_sync | `2026-12-23T17:05:00+02:00` |
 | last_package_release | `2026-08-17` (2.0.0, plain-english renamed to simple-english + upstream STE catalog merge) |
 
 ### Version bump policy (semver)
@@ -305,12 +305,12 @@ by the scan script via the GitHub releases API (no local clone needed).
 | status | `active_ingest` |
 | kind | `release_api` (Go binary + style packs; no vendored prose) |
 | repo | `https://github.com/vale-cli/vale` |
-| release_tag | `v3.32.0` |
-| release_url | `https://github.com/vale-cli/vale/releases/tag/v3.32.0` |
-| last_ingested_version | `3.32.0` |
-| last_ingested_at | `2026-12-16` |
-| last_checked_at | `2026-12-16T17:02:00+02:00` |
-| win11_winget | `3.30.0` installed (winget manifest caught up). WSL `~/.local/bin/vale` 3.30.0, previous binary kept as `~/.local/bin/.vale-3.29.0`. v3.30.0 is an engine-only release: rules can lint a page's markup as well as its prose via new `raw & doc(...)` block scopes (`raw & doc(:heading)`, `:first-block`, `frontmatter`, `raw & url`/`code`/`emphasis`/`strong`/`delimiter`), driven by the existing extension points, plus a new `Markdown` package reproducing markdownlint rules. No Microsoft style-pack rule or house-config change, so `vale sync` changes no tracked style files (verified 2026-12-08). The house config sets `Microsoft.OxfordComma = NO`, so no enabled rule changed; `vale test` is 5 passed / 0 failed on 3.30.0. v3.31.0 binary described in CHANGELOG 2.14.14. v3.32.0 followed 2026-12-16: "rules that are programs" (script rules with once-only setup, token patterns, link/section/vocabulary access, shared modules); no Microsoft style-pack rule or house-config gain, so `vale sync` and the house gate are unchanged and the binary/winget upgrade is HELD (HOUSE style stays single-voice; no feature the config adopts). |
+| release_tag | `v3.33.1` |
+| release_url | `https://github.com/vale-cli/vale/releases/tag/v3.33.1` |
+| last_ingested_version | `3.33.1` |
+| last_ingested_at | `2026-12-23` |
+| last_checked_at | `2026-12-23T17:05:00+02:00` |
+| win11_winget | `3.32.0` installed (winget manifest still 3.32.0 on 2026-12-23, so the v3.33.1 binary upgrade is HELD on Win11); WSL `~/.local/bin/vale` upgraded to 3.33.1 from the GitHub release asset, previous binary kept as `~/.local/bin/.vale-3.31.0`. v3.33.1 (2026-12-23) fixes missed matches since v3.30.0, adds `--no-skip`, `vale completion`, faster vocabularies/AsciiDoc runs, rule timeouts, and "Before you upgrade" breaking changes (single lowercase word is no longer a command; `vale sync`/`ls-config`/`ls-dirs` reject extra args; `VALE_CONFIG_PATH` to a missing file errors; last config key wins; missing-rule W101 warnings). Verified on the WSL 3.33.1 binary: house gate `SKILL.md` 0 errors / 15 warnings (identical to 3.31.0 and Win11 3.32.0), `vale test` 5 passed / 0 failed, and `vale sync` in scratch changes zero style or config files. The only new signal was W101 on three stale `Microsoft.Spelling`, `Microsoft.Weasel`, `Microsoft.Numerals` lines (all `= NO`, rules absent from the pack); removed them from `vale/vale.ini` and proved the gate identical on both 3.32.0 and 3.33.1. No house-style or feature adoption from the breaking changes. Prior: v3.30.0 was an engine-only release: rules can lint a page's markup as well as its prose via new `raw & doc(...)` block scopes (`raw & doc(:heading)`, `:first-block`, `frontmatter`, `raw & url`/`code`/`emphasis`/`strong`/`delimiter`), driven by the existing extension points, plus a new `Markdown` package reproducing markdownlint rules. No Microsoft style-pack rule or house-config change, so `vale sync` changes no tracked style files (verified 2026-12-08). The house config sets `Microsoft.OxfordComma = NO`, so no enabled rule changed; `vale test` is 5 passed / 0 failed on 3.30.0. v3.31.0 binary described in CHANGELOG 2.14.14. v3.32.0 followed 2026-12-16: "rules that are programs" (script rules with once-only setup, token patterns, link/section/vocabulary access, shared modules); no Microsoft style-pack rule or house-config gain, so `vale sync` and the house gate are unchanged and the binary/winget upgrade is HELD (HOUSE style stays single-voice; no feature the config adopts). |
 | primary_paths | `vale/styles/` (Microsoft pack via `vale sync`), house config compat, release notes |
 | lands_in | `skills/writing-prose/vale/{vale.ini, styles/}`, `skills/writing-prose/scripts/vale-lint.sh`, WSL `~/.local/bin/vale`, Win11 winget `errata-ai.Vale` |
 | ingest_policy | On a newer release: update the WSL binary from the GitHub release asset; upgrade the Win11 winget package when its manifest catches up; re-run `vale sync` for style packs; verify the house config and gate still pass (`scripts/vale-lint.sh` on the sample set, then `vale --config vale/vale.ini` on a real draft); absorb only durable rule/config gains and keep the house style single-voice. Do not vendor the upstream binary into the skill tree. Pin updates are patch-only. |

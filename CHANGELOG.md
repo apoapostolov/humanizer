@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.20] - 2026-12-23
+
+### Changed
+
+- `writing-prose` 1.2.13: followed vale `v3.33.1` pin. Upstream fixes missed matches since v3.30.0 and adds `--no-skip`, `vale completion`, faster vocabulary and AsciiDoc runs, rule timeouts, and breaking config/CLI changes (`VALE_CONFIG_PATH` to a missing file errors, last config key wins, missing-rule W101 warnings, single lowercase word is no longer a command). Verified on the WSL 3.33.1 binary: house gate 0 errors / 15 warnings (identical to 3.31.0 and Win11 3.32.0), `vale test` 5 passed / 0 failed, `vale sync` in scratch changes no style or config files. Removed three stale `Microsoft.Spelling`, `Microsoft.Weasel`, `Microsoft.Numerals` `= NO` lines from `vale/vale.ini` that triggered W101 on 3.33.1; no enabled rule changed. No house-style or new-feature adoption. WSL binary upgraded to 3.33.1 (backup `.vale-3.31.0`); Win11 winget stays at 3.32.0 until its manifest catches up.
+- Package version 2.14.19 -> 2.14.20.
+
 ## [2.14.19] - 2026-12-22
 
 ### Changed
