@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.21] - 2026-12-24
+
+### Changed
+
+- `humanizer` 1.7.19: absorbed avoid-ai-writing `v3.43.0` (tag `4bb8904`) editorial gains. Added "Role inflation" to pattern 1 with the evidence/mechanism carve-out and plain-ranking adjectives, and a "Documentation hedges" judgment bullet under Speculative gap filling, both in `references/pattern-catalog.md`; added the matching judgment-only notes to `ai-writing-detector/references/categories.md`. **Held:** the detector engine delta (`role-inflation` as the 59th type, wrapped inline-code ignore-marker fix #619/#621, nested list-item code-fence fix #629) under the existing fixture/harness fence; engine pin stays at tip `91e3d58`.
+- Package version 2.14.20 -> 2.14.21.
+
 ## [2.14.20] - 2026-12-23
 
 ### Changed

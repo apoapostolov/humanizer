@@ -40,6 +40,18 @@ shape needs an inflating word immediately before it (*chapter*, *milestone*,
 *role*, *turning point*); neutral scientific and historical uses stay clean.
 (Adapted from avoid-ai-writing v3.37.0 post-release tip, MIT.)
 
+**Role inflation:** *plays a vital role in*, *played a crucial role in*, or the
+*part* variant rates a contribution without saying what it was. Name the
+specific action or mechanism if the source gives one; otherwise cut the clause
+or flag the gap. Keep the phrase when evidence follows it, as medical and
+academic prose often supplies ("Vitamin K plays a crucial role in clotting:
+without it, the liver makes prothrombin that barely binds calcium"). *Key*,
+*important*, *significant*, and *major* are plain ways to rank a cause, and
+*the crucial role of* is ordinary English. Judgment only here: upstream
+v3.43.0 ships a low-weight `role-inflation` regex that cannot read whether
+evidence follows, and that engine delta stays held. (Adapted from
+avoid-ai-writing v3.43.0, MIT.)
+
 ### 2. Genre-register drift
 
 **Tell:** Stock genre language replaces the vocabulary of the actual world,
@@ -1107,6 +1119,17 @@ can remain artificial even after the obvious vocabulary has gone.
 - **Speculative gap filling:** Missing information becomes stock biography or
   motive: someone *keeps a low profile*, *values privacy*, or *likely* followed a
   plausible path. State the gap once or omit it; do not turn absence into fact.
+- **Documentation hedges:** Product docs hide the same gap behind *typically*,
+  *usually*, or *is designed to*, written because nobody checked what the
+  product does ("The importer typically skips duplicate rows."). If the source
+  or user supplies the behavior, state it. Otherwise flag the sentence for a
+  check; do not delete the hedge and leave a guess that reads as fact. Keep the
+  hedge when the behavior genuinely varies or the sentence states intent
+  ("Exports usually finish within a minute, but files over 2 GB take longer";
+  "The cache is designed to survive one node failure, not two"). These words
+  are ordinary in accurate docs, so this is a judgment check with no detector
+  rule. Source: [Mintlify's docs style guide](https://github.com/mintlify/docs/blob/2971e4729fbe0f592c3e58f6d5866976601c2471/style-guide/voice-and-tone.md#ai-writing-tells)
+  (2026; editorial guidance, no model family named).
 - **Speculative scenario opener:** *Imagine a world where*, *picture a future in
   which*, or similar framing lists desirable outcomes instead of supporting a
   claim. State the proposition and evidence directly. Preserve fiction, useful

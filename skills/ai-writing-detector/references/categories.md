@@ -138,6 +138,8 @@ mistake their absence for a coverage gap:
 - Diff-anchored writing *(changelogs, release notes, and migration guides are carve-outs)*
 - List-label periods *(the period is correct when the label is itself a full sentence; telling a noun-phrase label from a short sentence needs reading)*
 - Speculative gap-filling *(the same hedges are correct when the source itself is uncertain; the tell is a guess standing in for a missing fact, which a regex can't see)*
+- Documentation hedges *(in product docs, "typically", "usually" and "is designed to" standing in for unchecked behavior; keep the hedge when behavior varies or the sentence states intent, and flag the gap rather than turning a guess into fact. Judgment only; upstream v3.43.0 adds no detector rule for it)*
+- Role inflation *("play(s) a vital/crucial role or part" rating a contribution without saying what it was; keep supported uses whose mechanism or evidence follows, and treat "key/important/significant/major" and "the crucial role of" as ordinary English. Upstream v3.43.0 ships this as a low-weight `role-inflation` type, held with the detector engine fence and not vendored here)*
 - Infomercial engagement hooks *(the tell is a staged setup-and-reveal. The words themselves are ordinary English: "honestly" or "look" mid-sentence reads fine)*
 - Manufactured punchlines and staccato drama (including repeated setup/reversal punchlines: P2 only when repetition replaces concrete claims; supported reversals and intentional comedy, fiction, speeches, and quotations pass)
 - Performed-insight "X is dead; long live Y" form *(essay titles, supported contrasts, and literal succession announcements share the wording; judge whether it substitutes for an argument)*
