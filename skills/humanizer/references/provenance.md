@@ -32,7 +32,9 @@ human/model corpus and published the counts. They narrow what a hit can mean.
 - **Colon into a triple** was modestly more frequent in models, 19-27 per
   million against 12.3, on a shape that is rare in both.
 - **Comma-separated hyphen-pair stacks** were more frequent in the human text,
-  53.1 per million against 32-43 in models.
+  53.1 per million against 32-43 in models. Those counts have no confidence
+  intervals, so read them as no sign that these models stack modifiers more
+  than people do, not as proof they do it less.
 - **Vocabulary diversity** did not separate the two. One model scored above the
   human median, and a type-token ratio under 0.40 was rare on both sides.
 

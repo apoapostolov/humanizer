@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.22] - 2026-12-25
+
+### Changed
+
+- `humanizer` 1.7.20: absorbed avoid-ai-writing tip `31c6a9a` editorial caveat. Added the no-confidence-intervals reading of the HAP-E comma-separated hyphen-pair counts to `references/provenance.md`: they are no sign that these models stack modifiers more than people do, not proof they do it less. **Held:** the `check-style.js` grouped-number and sentence-final-period fix and corpus fetch pacing (outside `primary_paths`, not vendored), and the detector engine delta under the existing fixture/harness fence; engine pin stays at tip `91e3d58`.
+- Package version 2.14.21 -> 2.14.22.
+
 ## [2.14.21] - 2026-12-24
 
 ### Changed
