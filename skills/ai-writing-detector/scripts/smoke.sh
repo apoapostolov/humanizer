@@ -147,9 +147,9 @@ run_check "pattern regressions" node "$ROOT/scripts/pattern-probe.js"
 
 run_check "long document chunked and scored (#382)" node "$ROOT/scripts/longdoc-probe.js"
 
-# Verbatim upstream engine fixtures: proves the vendored engine still
-# matches its pin on every documented behavior.
-run_check "upstream engine fixtures (278)" node "$ROOT/scripts/engine-fixtures.js"
+# Verbatim upstream engine fixtures + differential snapshot harness: proves
+# the vendored engine still matches its pin on every documented behavior.
+run_check "upstream engine fixtures (413)" node "$ROOT/scripts/engine-fixtures.js"
 
 run_check "fence requires blank closing (#77)" node "$ROOT/scripts/fence-probe.js"
 
@@ -187,7 +187,7 @@ run_check "v3.41.0 new detector types + gated minimizer (#505-#507)" node "$ROOT
 
 run_check "tip 8a588e8 two types + destination hard-wrap + claim warnings" node "$ROOT/scripts/vtip2-probe.js"
 
-run_check "tip 91e3d58 figure-with-letters + HTML block protection (#590/#522)" node "$ROOT/scripts/vtip3-probe.js"
+run_check "tip 31c6a9a figure-with-letters + HTML block + role-inflation (#590/#522/#529)" node "$ROOT/scripts/vtip3-probe.js"
 
 run_check "check-engine-pin runs" bash -c "
   set +e

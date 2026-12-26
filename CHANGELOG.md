@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.23] - 2026-12-26
+
+### Changed
+
+- `ai-writing-detector` 1.3.9: resolved the held avoid-ai-writing engine fence at tip `31c6a9a` (post-`v3.43.0`). Re-vendored `scripts/patterns.js` (blob `8c5a1236af234cc00bb4063556bf6eb8043a5b88`) and `scripts/validate.js` (body blob `9f280fde73cc1d6adbc1cb7fc37a37dcc8a09658`, packaging banner kept) from the pinned tip. The installed engine previously matched `4c6a9b4`, not the `91e3d58` label SOURCES carried; that label is corrected here. Absorbed the delta: the low-weight `role-inflation` detector type (#529, 59th type, medium severity), `--!>` comment-end masking inside HTML-block claim checks (#603), list-item fence masking for CRLF, bare CR, U+2028/U+2029, standalone HTML comments and ignore-marker pairs (#501/#604), mid-paragraph `?`/`!` hard-wrap continuation (#572), and wrapped inline-code spans no longer hiding a later ignore marker (#619/#621). Refreshed `scripts/engine-fixtures.js` from upstream `detector/patterns.test.js` at the same tip (413 checks, up from 278 pinned to `9d5a999`) and vendored the upstream differential snapshot harness under `scripts/fixtures/` (`snapshots.js`, `differential-snapshots.json`). Updated the category map (59 types, `role-inflation` row, Vague connection judgment row) and re-measured `references/scoring-and-limits.md` from `scripts/severity-bands.js`. Fixed `scripts/vtip3-probe.js`, which had asserted inverted #590/#522 expectations against the installed engine; it now probes the installed tip and the new fixes. README skill-version rows for `humanizer` and `ai-writing-detector` were stale and are aligned to frontmatter so the contract test passes.
+- Package version 2.14.22 -> 2.14.23.
+
 ## [2.14.22] - 2026-12-25
 
 ### Changed

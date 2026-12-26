@@ -572,3 +572,25 @@ Conflict decisions: none. Both fixes strengthen preservation fidelity without ad
 Probe: `scripts/vtip3-probe.js` covers attached-unit digit warnings, figure equivalence, ordinal spelling-out, HTML re-indent protection, the html-block protected-region kind and a comment claim flip. 8 checks, all pass.
 
 Verification: `bash scripts/smoke.sh` green (30 passed / 0 failed); `check-engine-pin.sh` note updated to tip `91e3d58` (its `DRIFT validate.js` line is the known packaging-banner artifact, not real drift). Detector skill 1.3.6 -> 1.3.7; package version 2.14.12 -> 2.14.13.
+
+## 11. tip 31c6a9a absorb (2026-12-26) -- held fence resolved; role-inflation + CommonMark fence fixes
+
+Base `4c6a9b4..31c6a9a` (post-`v3.43.0`, tag `4bb8904`; full `31c6a9aab87c6dcb17a42d1769d351613b4e2751`). The vendored `patterns.js` blob had matched `4c6a9b4` since 2026-12-13; SOURCES carried a stale `91e3d58` label. The engine pin is now `31c6a9a`; `patterns.js` blob `8c5a1236af234cc00bb4063556bf6eb8043a5b88` and `validate.js` body blob `9f280fde73cc1d6adbc1cb7fc37a37dcc8a09658` (packaging banner preserved, strip-and-hash compared).
+
+Adopted (opinion):
+- `role-inflation` (#529, moderate): the 59th detector type, medium severity, lowest nonzero weight (2). It matches play/plays/played/playing plus a vital/crucial plus role/part in a bounded window; `key`/`important`/`significant`/`major` and "the crucial role of" stay clean. A supported medical use is a documented false positive that stays in the minimal label. Absorbed into `references/categories.md` (type count 58 -> 59), localized in house voice.
+- `--!>` comment-end masking (#603, minor): HTML-block claim masking accepts `--!>` like `-->`; the CommonMark comment block itself still ends only at `-->`, so the protected region stays open past `--!>`. Absorbed.
+- List-item fence masking rewrite (#501/#604, moderate): accepts CRLF, bare CR, U+2028/U+2029, standalone HTML comments and ignore-marker pairs; prose after a simple list-item fence is scored instead of silently dropped. Absorbed.
+- Mid-paragraph `?`/`!` hard-wrap continuation (#572, minor): a wrapped run continues across a mid-paragraph question mark or exclamation point while ellipses stay terminal. Absorbed.
+- Wrapped inline-code ignore markers (#619/#621, moderate): a code span wrapping onto the next paragraph line that holds `<!--` or `<pre>` is code and no longer hides a later ignore-start marker. Absorbed.
+
+Fixture/harness regeneration:
+- `scripts/engine-fixtures.js` refreshed verbatim from upstream `detector/patterns.test.js` at `31c6a9a` (blob `44d2cbf482cd74a66af8a59569d1ddecc124aa94`): 413 checks, up from 278 pinned to `9d5a999`. The refreshed upstream suite loads `./fixtures/snapshots.js` and `fixtures/differential-snapshots.json`, which are now vendored verbatim under `scripts/fixtures/` (blobs `e3c94211621e2a0275f82bc58e892dbebec0156d` and `fc72836447e91b7c40259e6f75503e3969d362e0`).
+- The four old failures (`#123` plain-mode blockquote paragraph scoring, `#189` multiline blockquote LF and CRLF offsets, `#235` sentence-span boundary shape) were stale `9d5a999` expectations, not engine bugs: the refreshed suite at the same tip passes all 413 checks against the new engine.
+- `scripts/vtip3-probe.js` was corrected. The previous version inverted its #590/#522 expectations (it asserted `200ms -> 20ms` was silent, `$40M -> $40 million` warned, and a simple `div` was not an html-block), which contradicted the installed engine and upstream's own tests. It now covers #590 figure comparison, #522 HTML-block protection, #603 `--!>` masking, #529 role-inflation and #619 wrapped inline-code ignore markers.
+
+Held: the `check-style.js` grouped-number / sentence-final-period fix and corpus fetch retry pacing remain outside `primary_paths` and are not vendored. Upstream `detector/validate.test.js` is not vendored because it reads the frozen rewrite corpus; smoke plus `vtip3-probe.js` cover the validator delta.
+
+Conflict decisions: none. The engine stays signals-only; role-inflation is a low-weight style signal, never authorship proof.
+
+Verification: `bash scripts/smoke.sh` green (30 passed / 0 failed); `node scripts/engine-fixtures.js` 413 checks passed; `check-engine-pin.sh` patterns match (validate DRIFT is the packaging-banner artifact); `references/scoring-and-limits.md` re-measured from `scripts/severity-bands.js`; `python tests/test_voice_contracts.py` green after aligning stale README skill versions. Detector skill 1.3.8 -> 1.3.9; package version 2.14.22 -> 2.14.23.

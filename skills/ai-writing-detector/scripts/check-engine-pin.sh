@@ -20,7 +20,7 @@ echo "ai-writing-detector engine pin check"
 echo "skill_root=$ROOT"
 echo "patterns_sha=$(sha "$PAT_LOCAL")"
 echo "validate_sha=$(sha "$VAL_LOCAL")"
-echo "expected_upstream_tag=tip 91e3d58 (post-v3.41.0): validator figure-with-letters comparison (#590) + HTML-block whitespace protection (#522); see SOURCES.md"
+echo "expected_upstream_tag=tip 31c6a9a (post-v3.41.0): figure-with-letters comparison (#590), HTML-block whitespace protection (#522) with --!> masking (#603), role-inflation (#529), wrapped inline-code ignore markers (#621); see SOURCES.md"
 
 if [[ -z "$CLONE" ]]; then
   # Common layout — only used if present

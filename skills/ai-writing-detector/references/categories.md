@@ -6,14 +6,14 @@ the skill, decide here whether it's regex-detectable (give it a detector `type`)
 or LLM-only judgment (mark it so). When you add a detector `type`, point it back
 at the skill section it enforces.
 
-The engine exposes 58 issue `type`s (see `TYPE_LABELS` in `patterns.js`). The
+The engine exposes 59 issue `type`s (see `TYPE_LABELS` in `patterns.js`). The
 skill has more `###` sections than that — the gap is **not** missing coverage,
 it's rules that are judgment calls a regex can't make. The three groups below
 account for every entry on both sides.
 
 Three counts coexist on purpose and should not be forced to match: the README's
 **pattern-category count** (the human-facing prose catalog, derived from SKILL.md
-and guarded in CI), the engine's **58 `type`s** (which split the vocabulary tiers
+and guarded in CI), the engine's **59 `type`s** (which split the vocabulary tiers
 and add stylometric signals), and SKILL.md's `###` sections (which also include
 writer-side tests with no detectable form). The
 `categories.test.js` enforces the engine ↔ this-file mapping, and checks every
@@ -38,6 +38,7 @@ prose statement of the engine `type` total against `TYPE_LABELS`.
 | `lets-construction` | "Let's" opener | "Let's" constructions |
 | `reasoning-artifact` | Reasoning artifact | Reasoning chain artifacts |
 | `significance-inflation` | Significance inflation | Significance inflation — *partial; the evolution-of shape requires an immediately preceding inflating word (such as "chapter", "milestone", "role", "turning point"); bare and neutral uses stay clean regardless of the following object* |
+| `role-inflation` | Role inflation | Significance inflation — *partial: "play / plays / played / playing a vital / crucial role / part" only; other adjectives ("key", "important", "significant", "major") and "the crucial role of" need reading. Low weight (lowest nonzero), so one supported hit stays in the minimal label* |
 | `novelty-inflation` | Novelty inflation | Novelty inflation *(the invented-concept-labels sub-rule is LLM-judgment only — open-ended coinages aren't regex-matchable)* |
 | `real-actual-inflation` | "Real/actual" inflation | "Real/actual" adjective inflation |
 | `vague-attribution` | Vague attribution | Vague attributions |
@@ -128,6 +129,7 @@ mistake their absence for a coverage gap:
 - False ranges
 - Notability name-dropping *(including online-presence padding and coverage described by outlet type; keep checkable facts, measured presence, and press kits)*
 - Vague third-party validation
+- Vague connection *(a person or organization tied to a role, institution, or movement by "associated with", "connected with", "connected to", "in connection with", or "in association with", with the actual relationship left out; statistical, cultural, and ordinary legal uses pass. Judgment only, no detector rule: the phrase is common in scientific, medical, and legal writing, and the missing relationship is what a regex cannot see)*
 - Self-labeling significance
 - Wall-of-text replies (missing line breaks) *(tried as a detector — "reply-length, >=4 sentences, zero newlines" — and reverted; it fires on any ordinary short paragraph, not just conversational-reply register, so it stayed judgment-only. See the NOTE in `patterns.js` near the bullet-NP-list block)*
 - Recap-flattery opener
@@ -139,7 +141,7 @@ mistake their absence for a coverage gap:
 - List-label periods *(the period is correct when the label is itself a full sentence; telling a noun-phrase label from a short sentence needs reading)*
 - Speculative gap-filling *(the same hedges are correct when the source itself is uncertain; the tell is a guess standing in for a missing fact, which a regex can't see)*
 - Documentation hedges *(in product docs, "typically", "usually" and "is designed to" standing in for unchecked behavior; keep the hedge when behavior varies or the sentence states intent, and flag the gap rather than turning a guess into fact. Judgment only; upstream v3.43.0 adds no detector rule for it)*
-- Role inflation *("play(s) a vital/crucial role or part" rating a contribution without saying what it was; keep supported uses whose mechanism or evidence follows, and treat "key/important/significant/major" and "the crucial role of" as ordinary English. Upstream v3.43.0 ships this as a low-weight `role-inflation` type, held with the detector engine fence and not vendored here)*
+- Role inflation's unsupported-contribution forms *("play(s) a vital/crucial role or part" rating a contribution without saying what it was; keep supported uses whose mechanism or evidence follows, and treat "key/important/significant/major" and "the crucial role of" as ordinary English. The guarded surface is the low-weight `role-inflation` detector type; the wider judgment stays here)*
 - Infomercial engagement hooks *(the tell is a staged setup-and-reveal. The words themselves are ordinary English: "honestly" or "look" mid-sentence reads fine)*
 - Manufactured punchlines and staccato drama (including repeated setup/reversal punchlines: P2 only when repetition replaces concrete claims; supported reversals and intentional comedy, fiction, speeches, and quotations pass)
 - Performed-insight "X is dead; long live Y" form *(essay titles, supported contrasts, and literal succession announcements share the wording; judge whether it substitutes for an argument)*
