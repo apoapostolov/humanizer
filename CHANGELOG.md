@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.24] - 2026-12-27
+
+### Changed
+
+- `writing-prose` 1.2.13: followed vale `v3.33.2` pin. Upstream fixes the `vale sync` path containment security advisory GHSA-2rjx-pr55-38x5 (a package cannot write into `.git` or through a link leaving StylesPath; only `.ini` files in `.vale-config` are read as package settings), warns on digest-less packages over plain HTTP, restores large-project pattern matching speed, reads dasel View values in file order, and keeps the capital when a fix changes the start of a sentence. No Microsoft style-pack rule or house-config gain, so `writing-prose` stays 1.2.13. Verified on both Win11 and WSL 3.33.2: house gate 0 errors / 15 warnings, `vale test` 5 passed / 0 failed, `vale sync` in scratch changes no tracked style or config files. Both binaries upgraded from checksum-verified release assets (3.33.1 backups kept); Win11 winget manifest still stops at 3.33.1.
+- Package version 2.14.23 -> 2.14.24.
+
 ## [2.14.23] - 2026-12-26
 
 ### Changed
