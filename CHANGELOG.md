@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.25] - 2026-12-28
+
+### Changed
+
+- `ai-writing-detector` 1.3.10: followed avoid-ai-writing tip `1486d6932d0b` (`31c6a9a..1486d69`, #640). Re-vendored `scripts/patterns.js` (blob `c9c97f91924ed49449bb21096422617bd9f1cd10daef28592db6fa4bd5f5898c`): `AI_PLACEHOLDERS` now skips bracketed link text with a real target, and `ANCHOR_LINK_START` excludes in-page `#heading` anchor links from `hashtag-stuff`; stub targets (`[Insert source](URL)`) and bare dummy addresses still flag. Behavioral probes: `[add a new language definition](https://docs.example.org/lang)` `ai-placeholder` gone, six-link TOC `hashtag-stuff` gone, stub text clean before and after. `smoke.sh` green. Upstream CHANGELOG note only; no editorial change to `humanizer`.
+- Package version 2.14.24 -> 2.14.25.
+
 ## [2.14.24] - 2026-12-27
 
 ### Changed
