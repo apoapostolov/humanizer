@@ -1,7 +1,7 @@
 ---
 name: humanizer
 description: Humanize AI-sounding text with natural rewrites, voice preservation, editorial critique, and optional AI-ism audit modes.
-version: 1.7.20
+version: 1.7.21
 ---
 
 # Humanizer
@@ -51,8 +51,10 @@ the thought better than the mechanically cleaner alternative.
 - **Chase:** After the editorial rewrite, run sibling `ai-writing-detector`
   analyze. Optionally run its hosted spread tester when the user consents to
   upload. Use at most two editing passes total: the initial rewrite and one
-  corrective pass. A preservation repair shares that budget. Stop early when no
-  justified in-scope edit remains; report passes used, residuals, and stop reason.
+  corrective pass. A preservation repair shares that budget. The first pass
+  makes every justified in-scope edit, including cuts; do not hold a finding
+  back for a later pass. Stop early when no justified in-scope edit remains;
+  report passes used, residuals, and stop reason.
   A no-op uses zero passes. Scores are loop input, never an authorship verdict.
 - **Edit:** Minimal in-place fixes on a named file; leave clean spans alone.
 - **Embedded:** When this skill is one step inside a larger job (PR body, commit

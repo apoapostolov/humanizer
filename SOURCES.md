@@ -17,12 +17,12 @@ from scratch when a pin exists: pull, then diff only what changed after
 | Field | Value |
 | --- | --- |
 | package | `apoapostolov/humanizer` (monorepo) |
-| package_version | `2.14.25` |
+| package_version | `2.14.26` |
 | package_path | `.` |
 | skills | `skills/humanizer/`, `skills/simple-english/`, `skills/ai-writing-detector/`, `skills/writing-prose/`, `skills/writing-voice/`, `skills/short-humanizer/` |
-| humanizer_skill_version | `1.7.20` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
+| humanizer_skill_version | `1.7.21` (public generic edition; the personalized live Hermes copy is a separate edition at 1.11.2 carrying `references/apo-voice-profile.md` and is never overwritten from this repo) |
 | simple_english_skill_version | `2.4.2` |
-| ai_writing_detector_skill_version | `1.3.10` |
+| ai_writing_detector_skill_version | `1.3.11` |
 | writing_prose_skill_version | `1.2.13` |
 | writing_voice_skill_version | `1.1.0` (generic; the personalized Hermes copy stays at `~/.hermes/skills/user-profile/writing-voice`) |
 | short_humanizer_skill_version | `1.0.0` |
@@ -31,7 +31,7 @@ from scratch when a pin exists: pull, then diff only what changed after
 | live_ai_writing_detector_path | `~/.hermes/skills/writing/ai-writing-detector` |
 | live_writing_prose_path | `~/.hermes/skills/writing/writing-prose` |
 | live_short_humanizer_path | `~/.hermes/skills/writing/short-humanizer` |
-| last_sources_sync | `2026-12-28T17:10:00+02:00` |
+| last_sources_sync | `2026-12-31T18:00:00+02:00` |
 | last_package_release | `2026-08-17` (2.0.0, plain-english renamed to simple-english + upstream STE catalog merge) |
 
 ### Version bump policy (semver)
@@ -77,7 +77,7 @@ sources were touched.
 | skill_version | `1.3.10` |
 | path | `skills/ai-writing-detector/` |
 | live_clone | `~/.hermes/skills/writing/ai-writing-detector` |
-| upstream_engine | `conorbronsdon/avoid-ai-writing` `detector/patterns.js` @ tip `1486d6932d0b` (post-`v3.43.0`; Markdown-link false-positive fix (#640): real link text no longer flags as `ai-placeholder` and in-page anchor links no longer count toward `hashtag-stuff`, while stub targets and dummy addresses still flag; prior engine fence `31c6a9a`; prior engine pin `4c6a9b4`, previously mislabelled `91e3d58`; adds the `role-inflation` 59th type (#529), `--!>` comment-end masking inside HTML-block claim checks (#603), list-item fence fixes (#501), wrapped inline-code ignore markers (#619/#621), hard-wrap `?`/`!` continuation (#572); already present: figure-with-attached-letters digits comparison (#590) and CommonMark HTML-block markup masking that keeps claim text (#522); quote masking, blockquote recognition, staged discovery #238/#346/#347, negative-parallelism type, word-joiner word-boundary rule, ignore markers #351/#352/#353, false-concession narrowing #211/#359, windowed low-TTR #361, preservation vs residual split #204, literal-sense carve-outs #212, `features` noun/verb split #351/#384/#391/#393/#387, per-sentence lookalike gate #389/#390, concrete word-table suggestions #215/#380, word-weighted long-document score #382 via package `scripts/longdoc.js`, dead/long-live performed-insight match retired to judgment #351, house-style typography reduced to a zero-weight plain-mode style check #351, sentence-unit regex made linear on long tab runs after a table delimiter or thematic break with matching unchanged #418, exported CONTEXT_MODES/SOURCE_MODES #413/#414, preservation `stats.indentedBlocks` counts only real indented code blocks #422, HTML `<li>` lead-term separator dashes and glossary rhythm excluded from em-dash/uniformity #438, out-of-the-box boilerplate and hyphenation also match Unicode hyphens U+2010/U+2011 and en dash U+2013 #140, em-dash separator carve-out no longer scans U+2028/U+2029 runs quadratically with matching unchanged, zero-weight `tradeoff-free-promise` and `less-more-reframe` detector types, gated `negative-parallelism` minimizer forms #505, Mannered prose + descriptive compound label judgment entries #508/#509) |
+| upstream_engine | `conorbronsdon/avoid-ai-writing` `detector/patterns.js` @ tip `c24900b86ac6` (post-`v3.44.3`; financial-terms carve-outs: "comprehensive income/loss" and noun "leverage"; chatbot artifacts with exclamation before whitespace; abbreviation-dot scan performance fix; preservation validator advisory warnings and wrapped inline-code pairing; gate skips deleted files) |
 | upstream_stylometry | `yanstd888/humanizer-lint` @ tip `8f6836a1a5273ee45214163cf07be83e8fa48509` (post-`v1.7.0`) — narrow slice only (tokenizer, Markdown sanitizer, variation metrics, rhythm rules); lexical packs, compression ratio, score and PASS/FAIL gate not vendored. Pin and policy in source 6 below. |
 | lands_in | monorepo `skills/ai-writing-detector/` + `.github/workflows/ai-writing-detector.yml` |
 | note | Signals-only local report plus optional hosted spread (`--upload`). Chase handoff to humanizer. Not authorship proof. Stylometry mode reports shape numbers with no score or status. |
@@ -121,13 +121,13 @@ humanizer.
 | id | `avoid-ai-writing` |
 | status | `active_ingest` |
 | repo | `https://github.com/conorbronsdon/avoid-ai-writing` |
-| release_tag | `v3.43.0` (tag `4bb8904`; engine pin moved to tip `1486d6932d0b`; editorial absorbed from tip `31c6a9a`) |
-| release_url | `https://github.com/conorbronsdon/avoid-ai-writing/releases/tag/v3.43.0` |
+| release_tag | `v3.44.3` (tag `c24900b`; engine pin moved to tip `c24900b86ac6`; editorial absorbed) |
+| release_url | `https://github.com/conorbronsdon/avoid-ai-writing/releases/tag/v3.44.3` |
 | last_ingested_version | `2026-12-28 engine tip 1486d6932d0b (31c6a9a..1486d69: #640 Markdown-link false-positive fix in detector/patterns.js, ANCHOR_LINK_START anchor carve-out and bracket link-target lookahead for AI_PLACEHOLDERS; CHANGELOG note only, no editorial change; behavioral probes proved linkText ai-placeholder and 6-link TOC hashtag-stuff false positives gone, stub target still clean). Prior: 2026-12-26 engine fence resolved at tip 31c6a9a (re-vendored patterns.js/validate.js with the packaging banner, refreshed engine-fixtures.js from upstream detector/patterns.test.js to 413 checks, vendored the upstream differential snapshot harness under scripts/fixtures/, fixed vtip3-probe.js to the installed engine). Prior: 2026-12-25 editorial tip 31c6a9a (4bb8904..31c6a9a: absorbed the no-confidence-intervals caveat on the HAP-E comma-separated hyphen-pair counts into humanizer's provenance.md; HELD the check-style.js grouped-number / sentence-final-period fix and corpus fetch retry pacing as outside primary_paths and not vendored, and the detector engine delta under the existing fixture/harness fence; engine pin stays at tip 91e3d58). Prior: v3.43.0 (tag 4bb8904c437c0cdaa54c40e40f37c4860a93b674: absorbed "Role inflation" under Significance inflation and "Documentation hedges" under Speculative gap-filling as judgment-only tells into humanizer's pattern-catalog and the detector category map; HELD the new low-weight `role-inflation` 59th detector type, the wrapped inline-code ignore-marker fix (#619/#621) and the nested list-item code-fence fix (#501/#629) under the engine fence at tip 91e3d58 pending fixture/harness regeneration). Prior: v3.42.0 + editorial tip 2da78ab (tip be9d873..2da78ab: absorbed the widened vague-attribution tell into the humanizer pattern-catalog (industry analysts say / industry reports show / industry insiders believe alongside experts say / critics argue / reports suggest); HELD the new detector engine delta (vague-attribution unnamed-source regex + CommonMark indented-code list fence), engine pin stays at tip 4c6a9b4, re-vendor still needs the fixture/harness regeneration. Prior: v3.42.0 tag diff 4c6a9b4..1ae1baa over primary_paths is CHANGELOG.md version header + two tooling Fixed bullets, no engine file change, so the engine pin stayed at 4c6a9b4. Tip be9d873 4c6a9b4..be9d873 editorial gains absorbed into humanizer: new judgment-only "Vague connection" catalog entry sourced to Wikipedia Signs of AI writing (no detector rule, no measured baseline), and concrete "showcasing"/"underscores" fix suggestions that put "cut the clause" first and cut a trailing ", underscoring its importance" participle instead of swapping it. Engine delta in the same range (list-item fence scanner rewrite accepting CRLF, standalone single-line HTML comments and ignore-marker pairs; `--!>` masked in HTML-block claim checks) HELD, not vendored: it breaks 4 of the 278 vendored engine fixtures pinned to the older 9d5a999 test snapshot, and the new upstream patterns.test.js depends on snapshots.js + differential-snapshots.json which this package deliberately does not vendor. Re-vendor needs a deliberate fixture/harness regeneration.) | 2026-12-22 editorial tip 4f9ba31 (2da78ab..4f9ba31: absorbed the SKILL.md detector-mode mapping (blog=general, technical-blog/docs=technical, casual=personal, linkedin/investor-email=marketing; profile names rejected) into ai-writing-detector, and the references/patterns.md HAP-E uncertainty qualifiers, which the humanizer catalog already matches; HELD the detector engine delta covering CommonMark list fences, bare CR/U+2028 line splitting and hard-wrap ?/! runs, so the engine pin stays at tip 91e3d58 pending fixture/harness regeneration)` |
-| last_ingested_ref | `1486d6932d0b6f373031696e2203d4b62d62b5b2` |
-| last_ingested_at | `2026-12-28T17:10:00+02:00` |
-| last_checked_at | `2026-12-28T17:10:00+02:00` |
-| compare_base | `1486d6932d0b` |
+| last_ingested_ref | `c24900b86ac6059469b3d3de86f16dc1270498fb` |
+| last_ingested_at | `2026-12-31T18:00:00+02:00` |
+| last_checked_at | `2026-12-31T18:00:00+02:00` |
+| compare_base | `c24900b86ac6` |
 | local_clone | `avoid-ai-writing` |
 | clone_policy | third-party → `<git-ext>` only |
 | primary_paths | `SKILL.md`, `CHANGELOG.md`, `detector/CATEGORIES.md`, `detector/patterns.js`, `detector/validate.js`, `references/patterns.md`, `README.md` |
@@ -155,7 +155,7 @@ git -C avoid-ai-writing diff a5d6bae7c0d..origin/main -- SKILL.md CHANGELOG.md d
 | release_tag | `v5.0.2` |
 | release_url | `https://github.com/blader/humanizer/releases/tag/v5.0.2` |
 | last_ingested_version | `5.0.2 tip (772ddef05eaca885ea74a24eb3ff56c96a200a3b)` |
-| last_ingested_ref | `772ddef05eaca885ea74a24eb3ff56c96a200a3b` |
+| last_ingested_ref | `4440bf266fc1958ed52729e830c0c9139f6dbfc3` |
 | last_ingested_at | `2026-12-21T20:00:00+02:00` |
 | last_checked_at | `2026-12-21T20:00:00+02:00` |
 | local_clone | `blader-humanizer` |

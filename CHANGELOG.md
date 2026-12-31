@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.14.26] - 2026-12-31
+
+### Changed
+
+- `humanizer` 1.7.21 and `ai-writing-detector` 1.3.11: followed avoid-ai-writing tip `c24900b86ac6` (`v3.43.0` -> `v3.44.3`). Vendored `detector/patterns.js` (blob `ea0554c8b944844625db2cb3d9615ce31a93d94e42025a85f7b9718144c23ad3`) and `detector/validate.js` body with packaging banner kept: "comprehensive income/loss" and noun "leverage" no longer flag; chatbot artifacts ending in `!` are caught before whitespace; abbreviation-dot scan no longer doubles per dot; preservation validator adds advisory warnings and pairs backticks across wrapped lines; `--glob` skips deleted files. Absorbed the first-pass completeness rule into `humanizer` SKILL.md and the comprehensive/leverage carve-outs into the pattern catalog and category map. `smoke.sh` green.
+- Package version 2.14.25 -> 2.14.26.
+
 ## [2.14.25] - 2026-12-28
 
 ### Changed

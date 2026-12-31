@@ -61,7 +61,7 @@ profession, publication, or speaker.
 
 ### 3. Corporate and motivational register
 
-**Tell:** Words such as *impactful*, *empower*, *leverage*, *optimize*,
+**Tell:** Words such as *impactful*, *empower*, *leverage* (verb; not the noun, as in "leverage ratio"), *optimize*,
 *meaningful*, *deeply*, or *genuinely* replace a specific action or result.
 
 **Repair:** State who did what and what changed.
@@ -509,7 +509,7 @@ for real sequences.
 
 ### 55. False completeness
 
-**Tell:** *All*, *every*, *comprehensive*, *many aspects*, or an open-ended list
+**Tell:** *All*, *every*, *comprehensive* (not the accounting terms "comprehensive income" and "comprehensive loss"), *many aspects*, or an open-ended list
 claims mastery the passage does not provide.
 
 **Repair:** State the actual scope. Use *all* only for a closed, defined set.
